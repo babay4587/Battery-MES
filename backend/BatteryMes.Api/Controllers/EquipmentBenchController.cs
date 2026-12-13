@@ -7,12 +7,18 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/equipment-bench")]
-public sealed class EquipmentBenchController(EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production) : ControllerBase
+public sealed class EquipmentBenchController(EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process) : ControllerBase
 {
     [HttpGet("snapshot")]
     public ActionResult<object> Snapshot([FromQuery] string? equipmentCode, [FromQuery] string? topic)
     {
-        return new JsonResult(production.TrySnapshot(equipmentCode, topic) ?? material.TrySnapshot(equipmentCode, topic) ?? equipment.Snapshot(equipmentCode, topic), HeartbeatJson.Options);
+        return new JsonResult(process.TrySnapshot(equipmentCode, topic) ?? production.TrySnapshot(equipmentCode, topic) ?? material.TrySnapshot(equipmentCode, topic) ?? equipment.Snapshot(equipmentCode, topic), HeartbeatJson.Options);
+    }
+
+    [HttpPost("seed-process")]
+    public ActionResult<object> SeedProcess([FromBody] SeedProcessQueryRequest? request)
+    {
+        return new JsonResult(process.SeedProcessQuery(request?.EquipmentCode, request?.Container, request?.SerialNo, request?.ReceiptNumber, request?.CreateBatchNo), HeartbeatJson.Options);
     }
 
     [HttpPost("seed-production")]

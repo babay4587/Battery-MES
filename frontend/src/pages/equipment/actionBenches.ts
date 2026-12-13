@@ -893,6 +893,165 @@ export const actionBenches: BenchConfig[] = [
       build: (values) => ({ EquipmentCode: equipment(values) }),
     },
   },
+  {
+    title: 'RecipeGet',
+    hint: '设备来取配方。先放工艺在制和配方工步，再发送。成功时带回工单、配方号 RCP-01、两个批次，以及工步里的投料和参数。没有在制返回未找到设备当前加工信息。',
+    endpoint: '/api/CZ2Mes/RecipeGet',
+    snapshot: 'recipe-get',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROC-01',
+      receiptNumber: '',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'receiptNumber', label: '凭证号，可空' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [{ EquipmentCode: equipment(values), ReceiptNumber: values.receiptNumber.trim() }],
+    }),
+    seed: {
+      label: '先放工艺在制和配方',
+      path: '/api/equipment-bench/seed-process',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'EqptGetPara',
+    hint: '设备来取工艺参数。先放工艺在制和参数，再发送。没有托盘时按设备在制工单取参数 MIX2001。填了托盘号时按真电芯组盘取参数。设备不在主数据里会失败。',
+    endpoint: '/api/CZ2Mes/EqptGetPara',
+    snapshot: 'eqpt-get-para',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROC-01',
+      container: '',
+      channelCode: '',
+      receiptNumber: '',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'container', label: '托盘号，可空' },
+      { key: 'channelCode', label: '通道号，可空' },
+      { key: 'receiptNumber', label: '凭证号，可空' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          Container: values.container.trim(),
+          ChannelCode: values.channelCode.trim(),
+          ReceiptNumber: values.receiptNumber.trim(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放工艺在制和参数',
+      path: '/api/equipment-bench/seed-process',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        Container: values.container.trim() || 'TRAY-PROC-01',
+      }),
+    },
+  },
+  {
+    title: 'EqptGetBatch',
+    hint: '设备来取批次和参数。先放工艺在制、批次和参数，再发送。成功时带回批次 LOT-A-01、LOT-B-01 和参数 MIX2001。没有在制或批次为空会失败。',
+    endpoint: '/api/CZ2Mes/EqptGetBatch',
+    snapshot: 'eqpt-get-batch',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROC-01',
+      receiptNumber: '',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'receiptNumber', label: '凭证号，可空' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [{ EquipmentCode: equipment(values), ReceiptNumber: values.receiptNumber.trim() }],
+    }),
+    seed: {
+      label: '先放工艺在制和批次',
+      path: '/api/equipment-bench/seed-process',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'BatchDelete',
+    hint: '设备回报批次删除结果。先放一条待反馈删批，队列状态是 2，执行参数状态是 1。ISDeleted 为 true 时队列和执行参数都改成 3。设备号或批次号为空会失败。',
+    endpoint: '/api/CZ2Mes/BatchDelete',
+    snapshot: 'batch-delete',
+    defaults: {
+      equipmentCode: 'TEST-PROC-01',
+      receiptNumber: 'RCP-DEL-01',
+      createBatchNo: 'LOT-A-01',
+      isDeleted: 'true',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'receiptNumber', label: '凭证号' },
+      { key: 'createBatchNo', label: '批次号' },
+      { key: 'isDeleted', label: '是否已删除 true 或 false' },
+    ],
+    build: (values) => ({
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          ReceiptNumber: values.receiptNumber.trim(),
+          CreateBatchNo: values.createBatchNo.trim(),
+          ISDeleted: (values.isDeleted ?? '').trim().toLowerCase() !== 'false',
+        },
+      ],
+    }),
+    seed: {
+      label: '先放一条待反馈删批',
+      path: '/api/equipment-bench/seed-process',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        ReceiptNumber: values.receiptNumber.trim(),
+        CreateBatchNo: values.createBatchNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'EqptGetRepairPara',
+    hint: '定容返工参数。先放近 15 天的化成参数，再发送。成功时按电芯号分组带回 PCHARGE2005 到 PCHARGE2008。没有设备信息或电芯组时返回数据错误，请确认！',
+    endpoint: '/api/CZ2Mes/EqptGetRepairPara',
+    snapshot: 'eqpt-get-repair',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROC-01',
+      serialNo: 'CELL-REPAIR-01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          SerialNos: [{ SerialNo: values.serialNo.trim() }],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放返工参数',
+      path: '/api/equipment-bench/seed-process',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
 ]
 
 export function findActionBench(title: string) {

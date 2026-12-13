@@ -7,7 +7,7 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route("api/CZ2Mes")]
-public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production) : ControllerBase
+public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process) : ControllerBase
 {
     [HttpPost("HeartBeat")]
     public IActionResult HeartBeat([FromBody] HeartBeatRequest? request)
@@ -139,5 +139,35 @@ public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatu
     public IActionResult CheckSerialNos([FromBody] CheckSerialNosRequest? request)
     {
         return new JsonResult(production.CheckSerialNos(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("RecipeGet")]
+    public IActionResult RecipeGet([FromBody] ParameterReq? request)
+    {
+        return new JsonResult(process.RecipeGet(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("EqptGetPara")]
+    public IActionResult EqptGetPara([FromBody] ParameterReq? request)
+    {
+        return new JsonResult(process.EqptGetPara(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("EqptGetBatch")]
+    public IActionResult EqptGetBatch([FromBody] ParameterReq? request)
+    {
+        return new JsonResult(process.EqptGetBatch(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("BatchDelete")]
+    public IActionResult BatchDelete([FromBody] EmBatchDeleteReq? request)
+    {
+        return new JsonResult(process.BatchDelete(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("EqptGetRepairPara")]
+    public IActionResult EqptGetRepairPara([FromBody] EqptGetRepairParaReq? request)
+    {
+        return new JsonResult(process.EqptGetRepairPara(request), HeartbeatJson.Options);
     }
 }

@@ -17,14 +17,44 @@ public sealed class VPrdResourceContent
     [SugarColumn(ColumnName = "MATERIAL_CODE")]
     public string? MaterialCode { get; set; }
 
+    [SugarColumn(ColumnName = "MATERIAL_NAME")]
+    public string? MaterialName { get; set; }
+
     [SugarColumn(ColumnName = "PROCESS_NID")]
     public string? ProcessNid { get; set; }
 
     [SugarColumn(ColumnName = "PROCESS_VERSION")]
     public string? ProcessVersion { get; set; }
 
+    [SugarColumn(ColumnName = "PROCESS_OP_NID")]
+    public string? ProcessOpNid { get; set; }
+
     [SugarColumn(ColumnName = "CURR_OPERATION")]
     public string? CurrOperation { get; set; }
+
+    [SugarColumn(ColumnName = "OPERATION_NAME")]
+    public string? OperationName { get; set; }
+
+    [SugarColumn(ColumnName = "ORDER_TYPE")]
+    public string? OrderType { get; set; }
+
+    [SugarColumn(ColumnName = "CUSTOMER_NAME")]
+    public string? CustomerName { get; set; }
+
+    [SugarColumn(ColumnName = "RECIPE_NID")]
+    public string? RecipeNid { get; set; }
+
+    [SugarColumn(ColumnName = "RECIPE_CODE")]
+    public string? RecipeCode { get; set; }
+
+    [SugarColumn(ColumnName = "REVISION_STATUS")]
+    public int RevisionStatus { get; set; }
+
+    [SugarColumn(ColumnName = "LOT_NO1")]
+    public string? LotNo1 { get; set; }
+
+    [SugarColumn(ColumnName = "LOT_NO2")]
+    public string? LotNo2 { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
@@ -47,6 +77,9 @@ public sealed class PomOrder
 
     [SugarColumn(ColumnName = "ORDER_TYPE")]
     public string? OrderType { get; set; }
+
+    [SugarColumn(ColumnName = "CUSTOMER_NAME")]
+    public string? CustomerName { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
@@ -105,6 +138,12 @@ public sealed class PdmProcessOperation
     [SugarColumn(ColumnName = "OPERATION_SEQUENCE")]
     public int OperationSequence { get; set; }
 
+    [SugarColumn(ColumnName = "PROCESS_OP_NID")]
+    public string? ProcessOpNid { get; set; }
+
+    [SugarColumn(ColumnName = "OPERATION_NAME")]
+    public string? OperationName { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 }
@@ -153,6 +192,9 @@ public sealed class PrdWipCell
 
     [SugarColumn(ColumnName = "LOT_NO_MZ")]
     public string? LotNoMz { get; set; }
+
+    [SugarColumn(ColumnName = "IS_REWORK")]
+    public int IsRework { get; set; }
 
     [SugarColumn(ColumnName = "EQUIPMENT_CODE")]
     public string? EquipmentCode { get; set; }
@@ -229,8 +271,26 @@ public sealed class PrdParaCell
     [SugarColumn(ColumnName = "PARAM_CODE")]
     public string? ParamCode { get; set; }
 
+    [SugarColumn(ColumnName = "PARAM_NAME")]
+    public string? ParamName { get; set; }
+
     [SugarColumn(ColumnName = "COLLECT_VALUE")]
     public string? CollectValue { get; set; }
+
+    [SugarColumn(ColumnName = "TARGET_VALUE")]
+    public string? TargetValue { get; set; }
+
+    [SugarColumn(ColumnName = "UPPER_VALUE")]
+    public string? UpperValue { get; set; }
+
+    [SugarColumn(ColumnName = "LOWER_VALUE")]
+    public string? LowerValue { get; set; }
+
+    [SugarColumn(ColumnName = "UPPER_CONTROL_LIMIT")]
+    public string? UpperControlLimit { get; set; }
+
+    [SugarColumn(ColumnName = "LOWER_CONTROL_LIMIT")]
+    public string? LowerControlLimit { get; set; }
 
     [SugarColumn(ColumnName = "CREATE_TIME")]
     public DateTime? CreateTime { get; set; }
@@ -454,6 +514,18 @@ public sealed class PrdContainerWip
 
     [SugarColumn(ColumnName = "REAL_FLAG")]
     public int RealFlag { get; set; }
+
+    [SugarColumn(ColumnName = "HC_RCP")]
+    public string? HcRcp { get; set; }
+
+    [SugarColumn(ColumnName = "FR_RCP")]
+    public string? FrRcp { get; set; }
+
+    [SugarColumn(ColumnName = "TH_RCP")]
+    public string? ThRcp { get; set; }
+
+    [SugarColumn(ColumnName = "DCIR_RCP")]
+    public string? DcirRcp { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }

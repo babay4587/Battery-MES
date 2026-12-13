@@ -80,6 +80,9 @@ public sealed class EmDiExecParam : HeartbeatQueueRow
 {
     [SugarColumn(ColumnName = "OPERATION_TIME")]
     public DateTime? OperationTime { get; set; }
+
+    [SugarColumn(ColumnName = "FLAG_TYPE")]
+    public string? FlagType { get; set; }
 }
 
 [SugarTable("EM_DI_CONTROLS")]

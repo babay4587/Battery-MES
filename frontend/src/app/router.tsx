@@ -35,6 +35,11 @@ const benchPaths: Record<string, string> = {
   SNBindCell: 'bench/sn-bind',
   GetSerialNos: 'bench/get-serial',
   CheckSerialNos: 'bench/check-serial',
+  RecipeGet: 'bench/recipe-get',
+  EqptGetPara: 'bench/eqpt-get-para',
+  EqptGetBatch: 'bench/eqpt-get-batch',
+  BatchDelete: 'bench/batch-delete',
+  EqptGetRepairPara: 'bench/eqpt-get-repair',
 }
 
 function benchPath(title: string) {

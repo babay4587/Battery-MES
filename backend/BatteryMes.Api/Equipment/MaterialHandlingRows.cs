@@ -48,14 +48,44 @@ public sealed class PrdResourceContent
     [SugarColumn(ColumnName = "MATERIAL_CODE")]
     public string? MaterialCode { get; set; }
 
+    [SugarColumn(ColumnName = "MATERIAL_NAME")]
+    public string? MaterialName { get; set; }
+
     [SugarColumn(ColumnName = "PROCESS_NID")]
     public string? ProcessNid { get; set; }
 
     [SugarColumn(ColumnName = "PROCESS_VERSION")]
     public string? ProcessVersion { get; set; }
 
+    [SugarColumn(ColumnName = "PROCESS_OP_NID")]
+    public string? ProcessOpNid { get; set; }
+
     [SugarColumn(ColumnName = "CURR_OPERATION")]
     public string? CurrOperation { get; set; }
+
+    [SugarColumn(ColumnName = "OPERATION_NAME")]
+    public string? OperationName { get; set; }
+
+    [SugarColumn(ColumnName = "ORDER_TYPE")]
+    public string? OrderType { get; set; }
+
+    [SugarColumn(ColumnName = "CUSTOMER_NAME")]
+    public string? CustomerName { get; set; }
+
+    [SugarColumn(ColumnName = "RECIPE_NID")]
+    public string? RecipeNid { get; set; }
+
+    [SugarColumn(ColumnName = "RECIPE_CODE")]
+    public string? RecipeCode { get; set; }
+
+    [SugarColumn(ColumnName = "REVISION_STATUS")]
+    public int RevisionStatus { get; set; }
+
+    [SugarColumn(ColumnName = "LOT_NO1")]
+    public string? LotNo1 { get; set; }
+
+    [SugarColumn(ColumnName = "LOT_NO2")]
+    public string? LotNo2 { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
