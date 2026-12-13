@@ -52,6 +52,17 @@ const benchPaths: Record<string, string> = {
   OrderDel: 'bench/order-del',
   JmOrderStatusChange: 'bench/jm-order-status',
   JmOrderStartWorking: 'bench/jm-order-start',
+  UserVerify: 'bench/user-verify',
+  GetBatteryInformation: 'bench/battery-info',
+  GetContainerinfo: 'bench/container-info',
+  SlurryTran: 'bench/slurry-tran',
+  ModuleCodeCheck: 'bench/module-code',
+  BatteryCapacityRuleGet: 'bench/capacity-rule',
+  EQReasonCode: 'bench/eq-reason',
+  RefreshStoringData: 'bench/refresh-storing',
+  AddStoringData: 'bench/add-storing',
+  SupplementaryCellTraceData: 'bench/supplementary-trace',
+  ReprintBarcode: 'bench/reprint-barcode',
 }
 
 function benchPath(title: string) {

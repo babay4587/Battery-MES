@@ -91,6 +91,12 @@ public sealed class MoveOutOutput
     public string? ProcessFlag { get; set; }
     public List<MoveOutMaterial>? MaterialInfo { get; set; }
     public List<MoveOutParameter>? Parameters { get; set; }
+    public List<MoveOutMatching>? MatchingInfo { get; set; }
+}
+
+public sealed class MoveOutMatching
+{
+    public string? SerialNo { get; set; }
 }
 
 public sealed class MoveOutMaterial

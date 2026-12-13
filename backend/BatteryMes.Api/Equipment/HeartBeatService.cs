@@ -91,6 +91,8 @@ public sealed class HeartBeatService(ISqlSugarClient db, ILogger<HeartBeatServic
             item.EqptGetBatchFlag = flags.GetBatchFlag > 0 ? 1 : 0;
             item.RecipeGetFlag = flags.GetRecipeFlag > 0 ? 1 : 0;
             item.EQReasonCodeFlag = flags.GetReasonFlag > 0 ? 1 : 0;
+            item.BatteryCapacityRuleGet = flags.BatteryCapacityRuleFlag > 0 ? 1 : 0;
+            item.CapacityParameterGet = flags.CapacityParaFlag > 0 ? 1 : 0;
             FillBatchDelete(item, equipmentCode);
             FillOrderSend(item, equipmentCode);
             FillOrderDelete(item, equipmentCode);

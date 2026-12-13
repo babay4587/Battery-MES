@@ -75,6 +75,32 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PRD_OPERATION_MAPPING", "TABLE_PARA", "VARCHAR(64) NULL");
         EnsureColumn(db, "POM_ORDER", "ACT_START_DATE", "DATETIME NULL");
         EnsureColumn(db, "POM_ORDER", "MODIFY_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "NEXT_OPERATION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "RETURN_OPERATION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "REWORK_STATUS", "VARCHAR(32) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "IS_B", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "SYSTEMCFGDETAIL", "CFGDETAILVALUE2", "VARCHAR(128) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "LINE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "MATERIAL_CODE", "VARCHAR(128) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "OCV2_VOLTAGE", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "OCV2_TIME", "DATETIME NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "OCV3_VOLTAGE", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "OCV3_TIME", "DATETIME NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "K_OK", "VARCHAR(16) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "FIELD72", "VARCHAR(32) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "FIELD73", "VARCHAR(64) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "FIELD199", "VARCHAR(64) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "FIELD200", "VARCHAR(64) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING3036", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING3045", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING3054", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING3063", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING3072", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING_CAPACITY", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING_END_CAPACITY", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "GRADING_COUNT", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "ADJUOCV_COUNT", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "RP_PARAM_COLLECT", "MODIFY_TIME", "DATETIME NULL");
         db.Ado.ExecuteCommand("""
             CREATE OR REPLACE VIEW V_EAM_DEV AS
             SELECT NID, DEV_CODE, DEV_STATUS, OPERATION, LINE, DEV_CATEGORY_ID, PLANT, DEV_NAME, DELETE_FLAG

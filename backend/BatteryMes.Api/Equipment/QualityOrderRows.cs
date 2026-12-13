@@ -103,6 +103,24 @@ public sealed class RpParamCollect
     [SugarColumn(ColumnName = "OPERATION_CODE")]
     public string? OperationCode { get; set; }
 
+    [SugarColumn(ColumnName = "LINE")]
+    public string? Line { get; set; }
+
+    [SugarColumn(ColumnName = "MATERIAL_CODE")]
+    public string? MaterialCode { get; set; }
+
+    [SugarColumn(ColumnName = "OCV2_VOLTAGE")]
+    public decimal? Ocv2Voltage { get; set; }
+
+    [SugarColumn(ColumnName = "OCV2_TIME")]
+    public DateTime? Ocv2Time { get; set; }
+
+    [SugarColumn(ColumnName = "OCV3_VOLTAGE")]
+    public decimal? Ocv3Voltage { get; set; }
+
+    [SugarColumn(ColumnName = "OCV3_TIME")]
+    public DateTime? Ocv3Time { get; set; }
+
     [SugarColumn(ColumnName = "OCV4_VOLTAGE")]
     public decimal? Ocv4Voltage { get; set; }
 
@@ -112,11 +130,56 @@ public sealed class RpParamCollect
     [SugarColumn(ColumnName = "K_VALUE")]
     public decimal? KValue { get; set; }
 
+    [SugarColumn(ColumnName = "K_OK")]
+    public string? KOk { get; set; }
+
+    [SugarColumn(ColumnName = "FIELD72")]
+    public string? Field72 { get; set; }
+
+    [SugarColumn(ColumnName = "FIELD73")]
+    public string? Field73 { get; set; }
+
+    [SugarColumn(ColumnName = "FIELD199")]
+    public string? Field199 { get; set; }
+
+    [SugarColumn(ColumnName = "FIELD200")]
+    public string? Field200 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING3036")]
+    public decimal? Grading3036 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING3045")]
+    public decimal? Grading3045 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING3054")]
+    public decimal? Grading3054 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING3063")]
+    public decimal? Grading3063 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING3072")]
+    public decimal? Grading3072 { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING_CAPACITY")]
+    public decimal? GradingCapacity { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING_END_CAPACITY")]
+    public decimal? GradingEndCapacity { get; set; }
+
+    [SugarColumn(ColumnName = "GRADING_COUNT")]
+    public int GradingCount { get; set; }
+
+    [SugarColumn(ColumnName = "ADJUOCV_COUNT")]
+    public int AdjuocvCount { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 
     [SugarColumn(ColumnName = "CREATE_TIME")]
     public DateTime? CreateTime { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_TIME")]
+    public DateTime? ModifyTime { get; set; }
 }
 
 [SugarTable("PDM_PARAM")]

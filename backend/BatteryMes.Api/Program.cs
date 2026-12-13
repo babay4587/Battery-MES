@@ -41,6 +41,7 @@ builder.Services.AddScoped<ProductionService>();
 builder.Services.AddScoped<ProcessQueryService>();
 builder.Services.AddScoped<QualityProcessService>();
 builder.Services.AddScoped<OrderFeedbackService>();
+builder.Services.AddScoped<OtherDeviceService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {

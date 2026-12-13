@@ -1537,6 +1537,340 @@ export const actionBenches: BenchConfig[] = [
       }),
     },
   },
+  {
+    title: 'UserVerify',
+    hint: '设备登录校验。先放设备和操作工，再发送。工号 E001、密码 Operator@123 应成功。设备号为空返回设备编码为空EquipmentCode。找不到设备或用户时 ResultFlag 为 false。',
+    endpoint: '/api/CZ2Mes/UserVerify',
+    snapshot: 'user-verify',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      employeeNo: 'E001',
+      password: 'Operator@123',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'password', label: '密码' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          Password: values.password,
+        },
+      ],
+    }),
+    seed: {
+      label: '先放设备和操作工',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        EmployeeNo: values.employeeNo.trim(),
+        Password: values.password,
+      }),
+    },
+  },
+  {
+    title: 'GetBatteryInformation',
+    hint: '电芯结果查询。先放在制和分选结果，再发送。RequestType 0 按在制 IS_OK 回 OK 或 NG；SIZETES 工序看分选档位是否为 9。RequestType 1 或 2 回分选档位，并记下本次查询时间。',
+    endpoint: '/api/CZ2Mes/GetBatteryInformation',
+    snapshot: 'get-battery',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      requestType: '0',
+      serialNo: 'CELL-OTH-01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'requestType', label: '请求类型 0 合格 1 预分选 2 分选' },
+      { key: 'serialNo', label: '电芯号' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          RequestType: values.requestType.trim(),
+          SerialNos: [{ SerialNo: values.serialNo.trim() }],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放在制和分选结果',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'GetContainerinfo',
+    hint: '托盘信息。先放托盘绑定和在制，再发送。空托盘列表返回参数不能为空，最少有1个托盘号。没有绑定在制返回托盘未找到绑定的在制品信息。成功时带回槽位、真假电芯、档位和是否已包膜。',
+    endpoint: '/api/CZ2Mes/GetContainerinfo',
+    snapshot: 'get-container',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      container: 'TRAY-OTH-01',
+      serialNo: 'CELL-OTH-01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'container', label: '托盘号' },
+      { key: 'serialNo', label: '电芯号' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [{ EquipmentCode: equipment(values), Container: values.container.trim() }],
+    }),
+    seed: {
+      label: '先放托盘和在制',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        Container: values.container.trim(),
+      }),
+    },
+  },
+  {
+    title: 'SlurryTran',
+    hint: '浆料转移。发送后写入 PRD_SLURRY_TRAN，并按设备回成功。旧接口这一拍只回成功，这一版会把转移记录留下来。',
+    endpoint: '/api/CZ2Mes/SlurryTran',
+    snapshot: 'slurry-tran',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      employeeNo: 'E001',
+      fromTank: 'TANK-A',
+      toTank: 'TANK-B',
+      transferQuantity: '12.5',
+      uomCode: 'KG',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'fromTank', label: '来源罐' },
+      { key: 'toTank', label: '目标罐' },
+      { key: 'transferQuantity', label: '转移数量' },
+      { key: 'uomCode', label: '单位' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EmployeeNo: values.employeeNo.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          TransferInfo: [
+            {
+              TransferFlag: '1',
+              FromTank: values.fromTank.trim(),
+              ToTank: values.toTank.trim(),
+              TransferQuantity: values.transferQuantity.trim(),
+              UomCode: values.uomCode.trim(),
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放设备',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'ModuleCodeCheck',
+    hint: '模组防错。先放模组流水和销售订单配置，再发送。CheckType 0 回加热膜颜色，1 回 CCS。LotNo 或 CheckType 为空会失败。找不到配置返回未找到配置信息。',
+    endpoint: '/api/CZ2Mes/ModuleCodeCheck',
+    snapshot: 'module-code',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      lotNo: 'MODULE-OTH-01',
+      checkType: '0',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'lotNo', label: '模组号' },
+      { key: 'checkType', label: '检查类型 0 加热膜 1 CCS' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipCode: equipment(values),
+      LotNo: values.lotNo.trim(),
+      CheckType: values.checkType.trim(),
+    }),
+    seed: {
+      label: '先放模组防错配置',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        ModuleNo: values.lotNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'BatteryCapacityRuleGet',
+    hint: '取激活状态的分选规则。先放一条 STATUS=1 的规则和档位，再发送。没有激活规则时 Message 为当前不存在激活状态的分选规则。',
+    endpoint: '/api/CZ2Mes/BatteryCapacityRuleGet',
+    snapshot: 'capacity-rule',
+    defaults: {
+      equipmentCode: 'TEST-OTH-01',
+    },
+    fields: [{ key: 'equipmentCode', label: '设备号' }],
+    build: (values) => ({
+      EquipmentInfo: [{ EquipmentCode: equipment(values) }],
+    }),
+    seed: {
+      label: '先放分选规则',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'EQReasonCode',
+    hint: '停机原因。先放设备和停机代码，再发送。按设备类别取四级原因和三级父级；没有时退回全局二级和一级。设备未维护返回当前设备未维护到MES.',
+    endpoint: '/api/CZ2Mes/EQReasonCode',
+    snapshot: 'eq-reason',
+    defaults: {
+      equipmentCode: 'TEST-OTH-01',
+    },
+    fields: [{ key: 'equipmentCode', label: '设备号' }],
+    build: (values) => ({
+      EquipmentInfo: [{ EquipmentCode: equipment(values) }],
+    }),
+    seed: {
+      label: '先放设备和停机原因',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'RefreshStoringData',
+    hint: '按分选参数重算档位。先放分选参数和产线物料规则，再发送。电压落在 3.20 到 3.40 时应写成档位 9、档名 A1，并更新 FIELD73。没有采集参数的电芯会跳过。',
+    endpoint: '/api/CZ2Mes/RefreshStoringData',
+    snapshot: 'refresh-storing',
+    defaults: {
+      equipmentCode: 'TEST-OTH-01',
+      serialNo: 'CELL-OTH-01',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+    ],
+    build: (values) => ({
+      CELL_NO: [values.serialNo.trim()],
+      OPERATION_CODE: 'CELLSORTING',
+    }),
+    seed: {
+      label: '先放分选参数和规则',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'AddStoringData',
+    hint: '把电芯过程参数汇总到分选采集表。先放电芯参数，再发送。会按配置把参数写到对应列，并计算 K 值和分容容量。PRODUCT_TIME 之后的参数才会汇总。',
+    endpoint: '/api/CZ2Mes/AddStoringData',
+    snapshot: 'add-storing',
+    defaults: {
+      equipmentCode: 'TEST-OTH-01',
+      serialNo: 'CELL-OTH-01',
+      productTime: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'productTime', label: '起始时间 PRODUCT_TIME' },
+    ],
+    build: (values) => ({
+      CELL_NO: [values.serialNo.trim()],
+      PRODUCT_TIME: values.productTime.trim(),
+      OPERATION_CODE: 'CELLSORTING',
+    }),
+    seed: {
+      label: '先放电芯参数',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'SupplementaryCellTraceData',
+    hint: '按日期补电芯追溯。先放极组在制和一条带 MatchingInfo 的出站日志，再发送。会把电芯号写到同组极组，并写入 PRD_TRACE_CELL。日期留空时处理当天之前的出站日志。',
+    endpoint: '/api/CZ2Mes/SupplementaryCellTraceData',
+    snapshot: 'trace-data',
+    defaults: {
+      equipmentCode: 'TEST-OTH-01',
+      serialNo: 'CELL-OTH-01',
+      date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'date', label: '截止日期，可空' },
+    ],
+    build: (values) => ({
+      date: values.date.trim(),
+    }),
+    seed: {
+      label: '先放极组和出站日志',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'ReprintBarcode',
+    hint: '补打条码。发送后写入 REPRINT_BAR_CODE，并按设备回成功。写入失败时 ResultFlag 为 false。',
+    endpoint: '/api/CZ2Mes/ReprintBarcode',
+    snapshot: 'reprint-barcode',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-OTH-01',
+      employeeNo: 'E001',
+      barcodeSN: 'CELL-OTH-01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'barcodeSN', label: '条码' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          BarcodeSN: values.barcodeSN.trim(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放设备',
+      path: '/api/equipment-bench/seed-other',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
 ]
 
 export function findActionBench(title: string) {

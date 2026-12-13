@@ -7,7 +7,7 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route("api/CZ2Mes")]
-public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders) : ControllerBase
+public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders, OtherDeviceService other) : ControllerBase
 {
     [HttpPost("HeartBeat")]
     public IActionResult HeartBeat([FromBody] HeartBeatRequest? request)
@@ -241,5 +241,71 @@ public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatu
     public IActionResult JmOrderStartWorking([FromBody] JMOrderStartWorkingReq? request)
     {
         return new JsonResult(orders.JmOrderStartWorking(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("UserVerify")]
+    public IActionResult UserVerify([FromBody] UserVerifyReq? request)
+    {
+        return new JsonResult(other.UserVerify(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("GetBatteryInformation")]
+    public IActionResult GetBatteryInformation([FromBody] GetBatteryInformationReq? request)
+    {
+        return new JsonResult(other.GetBatteryInformation(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("GetContainerinfo")]
+    public IActionResult GetContainerinfo([FromBody] EmContainerReq? request)
+    {
+        return new JsonResult(other.GetContainerinfo(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("SlurryTran")]
+    public IActionResult SlurryTran([FromBody] EmSlurryTranReq? request)
+    {
+        return new JsonResult(other.SlurryTran(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("ModuleCodeCheck")]
+    public IActionResult ModuleCodeCheck([FromBody] ModuleCodeCheckReq? request)
+    {
+        return new JsonResult(other.ModuleCodeCheck(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("BatteryCapacityRuleGet")]
+    public IActionResult BatteryCapacityRuleGet([FromBody] EquipmentInfoReq? request)
+    {
+        return new JsonResult(other.BatteryCapacityRuleGet(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("EQReasonCode")]
+    public IActionResult EQReasonCode([FromBody] EquipmentInfoReq? request)
+    {
+        return new JsonResult(other.EQReasonCode(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("RefreshStoringData")]
+    public IActionResult RefreshStoringData([FromBody] StoringDataReq? request)
+    {
+        return new JsonResult(other.RefreshStoringData(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("AddStoringData")]
+    public IActionResult AddStoringData([FromBody] StoringDataReq? request)
+    {
+        return new JsonResult(other.AddStoringData(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("SupplementaryCellTraceData")]
+    public IActionResult SupplementaryCellTraceData([FromQuery] string? date, [FromBody] SupplementaryCellTraceReq? request)
+    {
+        return new JsonResult(other.SupplementaryCellTraceData(request?.date ?? date), HeartbeatJson.Options);
+    }
+
+    [HttpPost("ReprintBarcode")]
+    public IActionResult ReprintBarcode([FromBody] ReprintBarcodeReq? request)
+    {
+        return new JsonResult(other.ReprintBarcode(request), HeartbeatJson.Options);
     }
 }

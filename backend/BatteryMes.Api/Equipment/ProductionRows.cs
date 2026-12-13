@@ -178,6 +178,12 @@ public sealed class PrdWipCell
     [SugarColumn(ColumnName = "CURR_OPERATION")]
     public string? CurrOperation { get; set; }
 
+    [SugarColumn(ColumnName = "NEXT_OPERATION")]
+    public string? NextOperation { get; set; }
+
+    [SugarColumn(ColumnName = "RETURN_OPERATION")]
+    public string? ReturnOperation { get; set; }
+
     [SugarColumn(ColumnName = "PRE_OPERATION")]
     public string? PreOperation { get; set; }
 
@@ -204,6 +210,12 @@ public sealed class PrdWipCell
 
     [SugarColumn(ColumnName = "IS_REWORK")]
     public int IsRework { get; set; }
+
+    [SugarColumn(ColumnName = "REWORK_STATUS")]
+    public string? ReworkStatus { get; set; }
+
+    [SugarColumn(ColumnName = "IS_B")]
+    public int IsB { get; set; }
 
     [SugarColumn(ColumnName = "EQUIPMENT_CODE")]
     public string? EquipmentCode { get; set; }
@@ -759,6 +771,9 @@ public sealed class SystemCfgDetail
 
     [SugarColumn(ColumnName = "CFGDETAILVALUE1")]
     public string? CfgDetailValue1 { get; set; }
+
+    [SugarColumn(ColumnName = "CFGDETAILVALUE2")]
+    public string? CfgDetailValue2 { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
