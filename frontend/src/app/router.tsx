@@ -40,6 +40,18 @@ const benchPaths: Record<string, string> = {
   EqptGetBatch: 'bench/eqpt-get-batch',
   BatchDelete: 'bench/batch-delete',
   EqptGetRepairPara: 'bench/eqpt-get-repair',
+  QualityData: 'bench/quality-data',
+  OCVUpload: 'bench/ocv-upload',
+  FenXuanParam: 'bench/fenxuan-param',
+  MasterCheck: 'bench/master-check',
+  CheckWaterContent: 'bench/check-water',
+  RTData: 'bench/rt-data',
+  FileStorage: 'bench/file-storage',
+  InsertPara: 'bench/insert-para',
+  OrderSend: 'bench/order-send',
+  OrderDel: 'bench/order-del',
+  JmOrderStatusChange: 'bench/jm-order-status',
+  JmOrderStartWorking: 'bench/jm-order-start',
 }
 
 function benchPath(title: string) {

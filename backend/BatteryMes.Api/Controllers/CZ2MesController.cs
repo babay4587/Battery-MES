@@ -7,7 +7,7 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route("api/CZ2Mes")]
-public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process) : ControllerBase
+public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders) : ControllerBase
 {
     [HttpPost("HeartBeat")]
     public IActionResult HeartBeat([FromBody] HeartBeatRequest? request)
@@ -169,5 +169,77 @@ public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatu
     public IActionResult EqptGetRepairPara([FromBody] EqptGetRepairParaReq? request)
     {
         return new JsonResult(process.EqptGetRepairPara(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("QualityData")]
+    public IActionResult QualityData([FromBody] QualityDataReq? request)
+    {
+        return new JsonResult(quality.QualityData(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("OCVUpload")]
+    public IActionResult OCVUpload([FromBody] OCVUploadReq? request)
+    {
+        return new JsonResult(quality.OCVUpload(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("FenXuanParam")]
+    public IActionResult FenXuanParam([FromBody] FenXuanParamReq? request)
+    {
+        return new JsonResult(quality.FenXuanParam(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("MasterCheck")]
+    public IActionResult MasterCheck([FromBody] EMMasterCheckReq? request)
+    {
+        return new JsonResult(quality.MasterCheck(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("CheckWaterContent")]
+    public IActionResult CheckWaterContent([FromBody] EMCheckWaterReq? request)
+    {
+        return new JsonResult(quality.CheckWaterContent(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("RTData")]
+    public IActionResult RTData([FromBody] RTDataReq? request)
+    {
+        return new JsonResult(quality.RTData(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("FileStorage")]
+    public IActionResult FileStorage([FromBody] FileStorageReq? request)
+    {
+        return new JsonResult(quality.FileStorage(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("InsertPara")]
+    public IActionResult InsertPara([FromBody] MoveOutRequest? request)
+    {
+        return new JsonResult(quality.InsertPara(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("OrderSend")]
+    public IActionResult OrderSend([FromBody] EmOrderSendRep? request)
+    {
+        return new JsonResult(orders.OrderSend(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("OrderDel")]
+    public IActionResult OrderDel([FromBody] EmOrderDelRep? request)
+    {
+        return new JsonResult(orders.OrderDel(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("JmOrderStatusChange")]
+    public IActionResult JmOrderStatusChange([FromBody] JMOrderStatusChangeReq? request)
+    {
+        return new JsonResult(orders.JmOrderStatusChange(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("JmOrderStartWorking")]
+    public IActionResult JmOrderStartWorking([FromBody] JMOrderStartWorkingReq? request)
+    {
+        return new JsonResult(orders.JmOrderStartWorking(request), HeartbeatJson.Options);
     }
 }

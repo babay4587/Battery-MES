@@ -1052,6 +1052,491 @@ export const actionBenches: BenchConfig[] = [
       }),
     },
   },
+  {
+    title: 'QualityData',
+    hint: '质量参数上传。先放质量设备，再发送。成功后写入 PRD_PARA_PACK，设备号用报文里的真实设备号。',
+    endpoint: '/api/CZ2Mes/QualityData',
+    snapshot: 'quality-data',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      lotNo: 'CELL-QC-01',
+      paramCode: 'QC2001',
+      value: '3.28',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'lotNo', label: '电芯号' },
+      { key: 'paramCode', label: '参数代码' },
+      { key: 'value', label: '采集值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          LotNO: values.lotNo.trim(),
+          ParametersList: [
+            {
+              CollectionTime: new Date().toISOString(),
+              Parameters: [{ ParamterCode: values.paramCode.trim(), Value: values.value.trim() }],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放质量设备和参数',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.lotNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'OCVUpload',
+    hint: 'OCV5 上传。先放分选参数和探针寿命，再发送。会先报零部件寿命，再按 OCV4 和 OCV5 算 K 值。没有分选参数时 ResultFlag 为 false。',
+    endpoint: '/api/CZ2Mes/OCVUpload',
+    snapshot: 'ocv-upload',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      serialNo: 'CELL-QC-01',
+      probeNo: 'PROBE-QC-01',
+      probeCount: '12',
+      cellVoltage: '3.25',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'probeNo', label: '探针编号' },
+      { key: 'probeCount', label: '探针次数' },
+      { key: 'cellVoltage', label: 'OCV5 电压' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          CellProbeNo: values.probeNo.trim(),
+          CellProbeCount: values.probeCount.trim(),
+          Outputs: [
+            {
+              SerialNo: values.serialNo.trim(),
+              CellVoltage: values.cellVoltage.trim(),
+              CollectTime: new Date().toISOString(),
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放分选参数和探针',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        ProbeNo: values.probeNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'FenXuanParam',
+    hint: '分选参数上传。按电芯号写入或更新 PRD_CELL_KVALUE。V1 记 OCV4，V2 记 OCV5。',
+    endpoint: '/api/CZ2Mes/FenXuanParam',
+    snapshot: 'fenxuan-param',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      serialNo: 'CELL-QC-01',
+      stockNo: 'STOCK-QC-01',
+      ocv4: '3.30',
+      ocv5: '3.25',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'stockNo', label: '托盘号' },
+      { key: 'ocv4', label: 'OCV4 电压' },
+      { key: 'ocv5', label: 'OCV5 电压' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentCode: equipment(values),
+      SerialNoInfo: [
+        {
+          BATTERY_BARCODE: values.serialNo.trim(),
+          STOCK_BARCODE: values.stockNo.trim(),
+          BATTERY_PARAMETER76: Number(values.ocv4),
+          BATTERY_PARAMETER80: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+          BATTERY_PARAMETER81: Number(values.ocv5),
+          BATTERY_PARAMETER85: new Date().toISOString(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放质量设备',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'MasterCheck',
+    hint: '开班点检。空设备列表失败。没有设备主数据或参数主数据时仍写入点检记录，并返回失败说明。',
+    endpoint: '/api/CZ2Mes/MasterCheck',
+    snapshot: 'master-check',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      slotId: '01',
+      paramCode: 'MASTER2001',
+      checkValue: '3.30',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'slotId', label: '槽位' },
+      { key: 'paramCode', label: '参数代码' },
+      { key: 'checkValue', label: '点检值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          CheckData: [
+            {
+              SlotID: values.slotId.trim(),
+              ParameterInfo: [{ ParamCode: values.paramCode.trim(), CheckValue: values.checkValue.trim() }],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开班参数',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'CheckWaterContent',
+    hint: '含水量检查。先放托盘绑定、工单工艺和含水量参数，再发送。检测值要落在 0 到 200 之间。空设备号、空托盘号会失败。',
+    endpoint: '/api/CZ2Mes/CheckWaterContent',
+    snapshot: 'check-water',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      serialNo: 'CELL-QC-01',
+      container: 'TRAY-QC-01',
+      paramCode: 'WATER2001',
+      checkValue: '80',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'container', label: '托盘号' },
+      { key: 'paramCode', label: '参数代码' },
+      { key: 'checkValue', label: '检测值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          BatteryCode: values.serialNo.trim(),
+          Container: values.container.trim(),
+          ParameterInfo: [{ ParamCode: values.paramCode.trim(), CheckValue: values.checkValue.trim() }],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放托盘和含水量参数',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        Container: values.container.trim(),
+      }),
+    },
+  },
+  {
+    title: 'RTData',
+    hint: '实时数据。Software 为 ENV_MES 时更新环境参数，其它情况写入实时数据表。空请求或空设备号会失败。这一版写 MySQL，不连时序库。',
+    endpoint: '/api/CZ2Mes/RTData',
+    snapshot: 'rt-data',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      lotNo: 'CELL-QC-01',
+      paramCode: 'RT2001',
+      value: '25.1',
+    },
+    fields: [
+      { key: 'software', label: '上位机名，环境数据填 ENV_MES' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'lotNo', label: '电芯号' },
+      { key: 'paramCode', label: '参数代码' },
+      { key: 'value', label: '采集值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          LotNo: values.lotNo.trim(),
+          ParametersList: [
+            {
+              CollectionTime: new Date().toISOString(),
+              Parameters: [{ ParamterCode: values.paramCode.trim(), Value: values.value.trim() }],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放质量设备',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'FileStorage',
+    hint: '文件路径上传。成功后写入 PRD_EQUIPMENT_FILE，并按设备回成功。',
+    endpoint: '/api/CZ2Mes/FileStorage',
+    snapshot: 'file-storage',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      serialNo: 'CELL-QC-01',
+      filePath: 'D:/qc/CELL-QC-01.csv',
+      fileName: 'CELL-QC-01.csv',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'filePath', label: '文件路径' },
+      { key: 'fileName', label: '文件名' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: 'E001',
+          SerialNoInfo: [
+            {
+              SerialNo: values.serialNo.trim(),
+              FileType: 'CSV',
+              FileInfo: [{ FilePath: values.filePath.trim(), FileName: values.fileName.trim() }],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放质量设备',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'InsertPara',
+    hint: '过程参数补录。复用出站报文。设备要绑工序，工序要配置电芯参数表。成功时 Message 为「参数上传成功！」。',
+    endpoint: '/api/CZ2Mes/InsertPara',
+    snapshot: 'insert-para',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-QC-01',
+      serialNo: 'CELL-QC-01',
+      paramCode: 'QC2002',
+      value: '3.27',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'serialNo', label: '电芯号' },
+      { key: 'paramCode', label: '参数代码' },
+      { key: 'value', label: '采集值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          Outputs: [
+            {
+              SerialNo: values.serialNo.trim(),
+              Parameters: [
+                {
+                  ParamterCode: values.paramCode.trim(),
+                  ParameterDescription: '补录电压',
+                  Value: values.value.trim(),
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放设备和参数表映射',
+      path: '/api/equipment-bench/seed-quality',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'OrderSend',
+    hint: '工单下发回执。先放一条待反馈下发，队列状态是 2。发送后队列改成 3。',
+    endpoint: '/api/CZ2Mes/OrderSend',
+    snapshot: 'order-send',
+    defaults: {
+      equipmentCode: 'TEST-ORD-01',
+      receiptNumber: 'ORD-RCP-01',
+      workOrderNo: 'MO-JM',
+      resultFlag: 'true',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'receiptNumber', label: '凭证号' },
+      { key: 'workOrderNo', label: '工单号' },
+      { key: 'resultFlag', label: '结果 true 或 false' },
+    ],
+    build: (values) => ({
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          WorkOrderNo: values.workOrderNo.trim(),
+          ReceiptNumber: values.receiptNumber.trim(),
+          ResultFlag: succeeded(values),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放待反馈工单',
+      path: '/api/equipment-bench/seed-order',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        ReceiptNumber: values.receiptNumber.trim(),
+        WorkOrderNo: values.workOrderNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'OrderDel',
+    hint: '工单删除回执。先放一条待反馈删除，队列状态是 2，执行参数状态是 1。设备号或工单号为空会失败。结果为 true 时关掉执行参数，并把删除队列改成 3。',
+    endpoint: '/api/CZ2Mes/OrderDel',
+    snapshot: 'order-del',
+    defaults: {
+      equipmentCode: 'TEST-ORD-01',
+      receiptNumber: 'ORD-RCP-01-DEL',
+      wipOrder: 'MO-JM',
+      resultFlag: 'true',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'receiptNumber', label: '凭证号' },
+      { key: 'wipOrder', label: '工单号' },
+      { key: 'resultFlag', label: '结果 true 或 false' },
+    ],
+    build: (values) => ({
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          WipOrder: values.wipOrder.trim(),
+          ReceiptNumber: values.receiptNumber.trim(),
+          ResultFlag: succeeded(values),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放待反馈删单',
+      path: '/api/equipment-bench/seed-order',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        ReceiptNumber: 'ORD-RCP-01',
+        WorkOrderNo: values.wipOrder.trim(),
+      }),
+    },
+  },
+  {
+    title: 'JmOrderStatusChange',
+    hint: '锦明工单状态同步。先放锦明工单和 MES 工单，再发送。找不到工单时返回「MES工单不存在或其绑定的MES工单不存在」。成功后更新锦明工单状态，MES 工单没有实际开工时间时补上。',
+    endpoint: '/api/CZ2Mes/JmOrderStatusChange',
+    snapshot: 'jm-order-status',
+    defaults: {
+      equipmentCode: 'TEST-ORD-01',
+      jmOrderNo: 'JM-TEST-01',
+      orderStatus: '2',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'jmOrderNo', label: '锦明工单号' },
+      { key: 'orderStatus', label: '工单状态' },
+    ],
+    build: (values) => ({
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          WipOrder: values.jmOrderNo.trim(),
+          OrderStatus: values.orderStatus.trim(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放锦明工单',
+      path: '/api/equipment-bench/seed-order',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        JmOrderNo: values.jmOrderNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'JmOrderStartWorking',
+    hint: '锦明工单开工。设备工序要和工单工艺工序对上。成功后写入或更新设备在制工单，并返回开工成功。',
+    endpoint: '/api/CZ2Mes/JmOrderStartWorking',
+    snapshot: 'jm-order-start',
+    defaults: {
+      equipmentCode: 'TEST-ORD-01',
+      jmOrderNo: 'JM-TEST-01',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'jmOrderNo', label: '锦明工单号' },
+    ],
+    build: (values) => ({
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          WipOrder: values.jmOrderNo.trim(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放锦明工单和工艺',
+      path: '/api/equipment-bench/seed-order',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        JmOrderNo: values.jmOrderNo.trim(),
+      }),
+    },
+  },
 ]
 
 export function findActionBench(title: string) {

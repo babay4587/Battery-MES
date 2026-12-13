@@ -104,6 +104,14 @@ public sealed class MoveOutParameter
 {
     public string? ParamterCode { get; set; }
     public string? Value { get; set; }
+    public string? DefectCode { get; set; }
+    public string? ParameterDescription { get; set; }
+    public string? TargetValue { get; set; }
+    public string? LowerControlLit { get; set; }
+    public string? UpperControlLit { get; set; }
+    public string? LowerValueLit { get; set; }
+    public string? UpperValueLit { get; set; }
+    public string? ParameterResult { get; set; }
 }
 
 public sealed class MoveOutResponse

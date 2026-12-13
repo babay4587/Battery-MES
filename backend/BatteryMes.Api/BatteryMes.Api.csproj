@@ -19,6 +19,7 @@
     <None Include="..\..\database\004_material_handling.sql" Link="Sql\004_material_handling.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\005_production.sql" Link="Sql\005_production.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\006_process_query.sql" Link="Sql\006_process_query.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\007_quality_order.sql" Link="Sql\007_quality_order.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

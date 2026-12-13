@@ -81,6 +81,12 @@ public sealed class PomOrder
     [SugarColumn(ColumnName = "CUSTOMER_NAME")]
     public string? CustomerName { get; set; }
 
+    [SugarColumn(ColumnName = "ACT_START_DATE")]
+    public DateTime? ActStartDate { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_TIME")]
+    public DateTime? ModifyTime { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 }
@@ -99,6 +105,9 @@ public sealed class PrdOperationMapping
 
     [SugarColumn(ColumnName = "PRODUCT_TYPE")]
     public string? ProductType { get; set; }
+
+    [SugarColumn(ColumnName = "TABLE_PARA")]
+    public string? TablePara { get; set; }
 
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }

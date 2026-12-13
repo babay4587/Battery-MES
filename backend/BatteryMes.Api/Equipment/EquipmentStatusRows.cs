@@ -23,6 +23,12 @@ public sealed class EamDev
     [SugarColumn(ColumnName = "DEV_CATEGORY_ID")]
     public string? DevCategoryId { get; set; }
 
+    [SugarColumn(ColumnName = "PLANT")]
+    public string? Plant { get; set; }
+
+    [SugarColumn(ColumnName = "DEV_NAME")]
+    public string? DevName { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 }

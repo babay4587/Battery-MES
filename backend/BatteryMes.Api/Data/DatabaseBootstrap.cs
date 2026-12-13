@@ -68,6 +68,18 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PRD_CONTAINER_WIP", "TH_RCP", "VARCHAR(128) NULL");
         EnsureColumn(db, "PRD_CONTAINER_WIP", "DCIR_RCP", "VARCHAR(128) NULL");
         EnsureColumn(db, "EM_DI_EXEC_PARAM", "FLAG_TYPE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "EAM_DEV", "PLANT", "VARCHAR(32) NULL");
+        EnsureColumn(db, "EAM_DEV", "DEV_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION_PARAM", "PROCESS_NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION_PARAM", "PARAM_LEVEL", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "PRD_OPERATION_MAPPING", "TABLE_PARA", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "ACT_START_DATE", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "MODIFY_TIME", "DATETIME NULL");
+        db.Ado.ExecuteCommand("""
+            CREATE OR REPLACE VIEW V_EAM_DEV AS
+            SELECT NID, DEV_CODE, DEV_STATUS, OPERATION, LINE, DEV_CATEGORY_ID, PLANT, DEV_NAME, DELETE_FLAG
+            FROM EAM_DEV
+            """);
         db.Ado.ExecuteCommand("""
             CREATE OR REPLACE VIEW V_PRD_RESOURCE_CONTENT AS
             SELECT NID, EQUIPMENT_CODE, ORDER_NO, MATERIAL_CODE, MATERIAL_NAME, PROCESS_NID, PROCESS_VERSION, PROCESS_OP_NID,

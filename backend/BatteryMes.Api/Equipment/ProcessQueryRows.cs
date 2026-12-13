@@ -46,6 +46,12 @@ public sealed class PdmProcessOperationParam
     [SugarColumn(ColumnName = "PROCESS_OP_NID")]
     public string? ProcessOpNid { get; set; }
 
+    [SugarColumn(ColumnName = "PROCESS_NID")]
+    public string? ProcessNid { get; set; }
+
+    [SugarColumn(ColumnName = "PARAM_LEVEL")]
+    public int ParamLevel { get; set; }
+
     [SugarColumn(ColumnName = "PARAM_CODE")]
     public string? ParamCode { get; set; }
 
