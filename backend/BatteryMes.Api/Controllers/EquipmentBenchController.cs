@@ -7,12 +7,18 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/equipment-bench")]
-public sealed class EquipmentBenchController(EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders, OtherDeviceService other) : ControllerBase
+public sealed class EquipmentBenchController(EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders, OtherDeviceService other, ProbeCommonService probe) : ControllerBase
 {
     [HttpGet("snapshot")]
     public ActionResult<object> Snapshot([FromQuery] string? equipmentCode, [FromQuery] string? topic)
     {
-        return new JsonResult(other.TrySnapshot(equipmentCode, topic) ?? orders.TrySnapshot(equipmentCode, topic) ?? quality.TrySnapshot(equipmentCode, topic) ?? process.TrySnapshot(equipmentCode, topic) ?? production.TrySnapshot(equipmentCode, topic) ?? material.TrySnapshot(equipmentCode, topic) ?? equipment.Snapshot(equipmentCode, topic), HeartbeatJson.Options);
+        return new JsonResult(probe.TrySnapshot(equipmentCode, topic) ?? other.TrySnapshot(equipmentCode, topic) ?? orders.TrySnapshot(equipmentCode, topic) ?? quality.TrySnapshot(equipmentCode, topic) ?? process.TrySnapshot(equipmentCode, topic) ?? production.TrySnapshot(equipmentCode, topic) ?? material.TrySnapshot(equipmentCode, topic) ?? equipment.Snapshot(equipmentCode, topic), HeartbeatJson.Options);
+    }
+
+    [HttpPost("seed-probe")]
+    public ActionResult<object> SeedProbe([FromBody] SeedOtherRequest? request)
+    {
+        return new JsonResult(probe.SeedProbe(request?.EquipmentCode), HeartbeatJson.Options);
     }
 
     [HttpPost("seed-other")]

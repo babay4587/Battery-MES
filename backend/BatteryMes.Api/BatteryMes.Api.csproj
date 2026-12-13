@@ -21,6 +21,7 @@
     <None Include="..\..\database\006_process_query.sql" Link="Sql\006_process_query.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\007_quality_order.sql" Link="Sql\007_quality_order.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\008_other_device.sql" Link="Sql\008_other_device.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\009_probe_common.sql" Link="Sql\009_probe_common.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

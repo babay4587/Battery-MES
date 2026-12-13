@@ -1871,6 +1871,61 @@ export const actionBenches: BenchConfig[] = [
       build: (values) => ({ EquipmentCode: equipment(values) }),
     },
   },
+  {
+    title: 'Test',
+    hint: '探测接口。旧入口是 GET，试验台用 POST，两边回包一样。Message 为 server ip: 加上本机 IPv4。successed 保持默认 false。',
+    endpoint: '/api/CZ2Mes/Test',
+    defaults: { equipmentCode: 'TEST-PROBE-01' },
+    fields: [{ key: 'equipmentCode', label: '设备号，仅试验台用来发送' }],
+    build: () => ({}),
+  },
+  {
+    title: 'Test2',
+    hint: '探测接口。旧入口是 GET，试验台用 POST。成功时 successed 为 true，Message 为 Test is ok。',
+    endpoint: '/api/CZ2Mes/Test2',
+    defaults: { equipmentCode: 'TEST-PROBE-01' },
+    fields: [{ key: 'equipmentCode', label: '设备号，仅试验台用来发送' }],
+    build: () => ({}),
+  },
+  {
+    title: 'SendDataToMES',
+    hint: 'Common 入站。按 MESSAGE_ID 写入 SYS_MESSAGE_INMES。同一编号再发一次不会重复插入。source 留空时记成 SCADA。成功时 Message 为 successed!，ActionCode 为 MESSAGE_ID。',
+    endpoint: '/api/Common/SendDataToMES',
+    snapshot: 'send-data',
+    defaults: {
+      equipmentCode: 'TEST-PROBE-01',
+      source: 'SCADA',
+      type: 'HEARTBEAT',
+      messageId: 'MSG-PROBE-01',
+    },
+    fields: [
+      { key: 'equipmentCode', label: '设备号，仅试验台用来发送' },
+      { key: 'source', label: '来源 source' },
+      { key: 'type', label: '类型 type' },
+      { key: 'messageId', label: 'MESSAGE_ID' },
+    ],
+    build: (values) => ({
+      source: values.source.trim(),
+      type: values.type.trim(),
+      MESSAGE_ID: values.messageId.trim(),
+      MESSAGE_TYPE: values.type.trim(),
+      ActionID: values.messageId.trim(),
+    }),
+  },
+  {
+    title: 'TestPgSql',
+    hint: '实时数据探测。先放一条实时数据，再发送。这一版读 MySQL 的 REAL_TIME_DATA，取最近 100 条。旧接口连 PostgreSQL，失败时仍回 successed true。',
+    endpoint: '/api/Common/TestPgSql',
+    snapshot: 'test-pgsql',
+    defaults: { equipmentCode: 'TEST-PROBE-01' },
+    fields: [{ key: 'equipmentCode', label: '设备号' }],
+    build: () => ({}),
+    seed: {
+      label: '先放一条实时数据',
+      path: '/api/equipment-bench/seed-probe',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
 ]
 
 export function findActionBench(title: string) {

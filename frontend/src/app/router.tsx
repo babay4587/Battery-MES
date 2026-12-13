@@ -63,6 +63,10 @@ const benchPaths: Record<string, string> = {
   AddStoringData: 'bench/add-storing',
   SupplementaryCellTraceData: 'bench/supplementary-trace',
   ReprintBarcode: 'bench/reprint-barcode',
+  Test: 'bench/test',
+  Test2: 'bench/test2',
+  SendDataToMES: 'bench/send-data',
+  TestPgSql: 'bench/test-pgsql',
 }
 
 function benchPath(title: string) {

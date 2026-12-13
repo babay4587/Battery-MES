@@ -7,8 +7,22 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route("api/CZ2Mes")]
-public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders, OtherDeviceService other) : ControllerBase
+public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production, ProcessQueryService process, QualityProcessService quality, OrderFeedbackService orders, OtherDeviceService other, ProbeCommonService probe) : ControllerBase
 {
+    [HttpGet("Test")]
+    [HttpPost("Test")]
+    public IActionResult Test()
+    {
+        return new JsonResult(probe.Test(), HeartbeatJson.Options);
+    }
+
+    [HttpGet("Test2")]
+    [HttpPost("Test2")]
+    public IActionResult Test2()
+    {
+        return new JsonResult(probe.Test2(), HeartbeatJson.Options);
+    }
+
     [HttpPost("HeartBeat")]
     public IActionResult HeartBeat([FromBody] HeartBeatRequest? request)
     {
