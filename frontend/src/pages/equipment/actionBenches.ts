@@ -543,6 +543,356 @@ export const actionBenches: BenchConfig[] = [
       }),
     },
   },
+  {
+    title: 'MoveIn',
+    hint: '入站。先放开工和工艺。设备没有在制工单时返回请先开工。条码 CELL-TEST-01 已在前工序 OP10 完工，当前设备工序是 OP20，发送后应入站成功，并带回产品、工艺和工序。ProcessCode 填 2 时带回注液前后称重。',
+    endpoint: '/api/CZ2Mes/MoveIn',
+    snapshot: 'move-in',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      requestType: '1',
+      container: 'TRAY-01',
+      serialNo: 'CELL-TEST-01',
+      slotID: '01',
+      processCode: '2',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'requestType', label: '请求类型 0 托盘 1 产品' },
+      { key: 'container', label: '托盘号' },
+      { key: 'serialNo', label: '条码' },
+      { key: 'slotID', label: '槽位' },
+      { key: 'processCode', label: '注液 ProcessCode，可空' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          RequestType: values.requestType.trim(),
+          Container: values.container.trim(),
+          SerialNos: [
+            {
+              SerialNo: values.serialNo.trim(),
+              SlotID: values.slotID.trim(),
+              IsRealFlag: true,
+              ProcessCode: values.processCode.trim(),
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        Container: values.container.trim(),
+      }),
+    },
+  },
+  {
+    title: 'MoveOut',
+    hint: '出站。先放开工和工艺，再入站，然后出站。成功时 Message 是出站成功，在制工序状态变成已出站。空 Outputs 且请求类型是 0 时仍算成功。',
+    endpoint: '/api/CZ2Mes/MoveOut',
+    snapshot: 'move-out',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      requestType: '1',
+      container: 'TRAY-01',
+      serialNo: 'CELL-TEST-01',
+      slotID: '01',
+      passFlag: 'true',
+      paramCode: 'FIRSTEA2006',
+      paramValue: '12.3',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'requestType', label: '请求类型 0 托盘 1 产品' },
+      { key: 'container', label: '托盘号' },
+      { key: 'serialNo', label: '条码' },
+      { key: 'slotID', label: '槽位' },
+      { key: 'passFlag', label: '出站结果 true 或 false' },
+      { key: 'paramCode', label: '参数编码' },
+      { key: 'paramValue', label: '参数值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          RequestType: values.requestType.trim(),
+          Container: values.container.trim(),
+          Outputs: [
+            {
+              SerialNo: values.serialNo.trim(),
+              SlotID: values.slotID.trim(),
+              IsRealFlag: true,
+              PassFlag: (values.passFlag ?? '').trim().toLowerCase() !== 'false',
+              Parameters: [{ ParamterCode: values.paramCode.trim(), Value: values.paramValue.trim() }],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        Container: values.container.trim(),
+      }),
+    },
+  },
+  {
+    title: 'OutputData',
+    hint: '电极段产出。先放开工和工艺。没有在制工单或没有产出批次会失败。成功后多一条产出，库存标签 LB-OUT-01 的剩余数量减少。',
+    endpoint: '/api/CZ2Mes/OutputData',
+    snapshot: 'output-data',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      outputBatchNo: 'DJ-BATCH-01',
+      outputProductNo: 'MAT-DJ',
+      qualifiedQuantity: '8',
+      labelNo: 'LB-OUT-01',
+      quantity: '2',
+      paramCode: 'DJ-P01',
+      paramValue: '1.2',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'outputBatchNo', label: '产出批次' },
+      { key: 'outputProductNo', label: '产出物料' },
+      { key: 'qualifiedQuantity', label: '合格数量' },
+      { key: 'labelNo', label: '消耗标签' },
+      { key: 'quantity', label: '消耗数量' },
+      { key: 'paramCode', label: '参数编码' },
+      { key: 'paramValue', label: '参数值' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          Outputs: [
+            {
+              OutputBatchNo: values.outputBatchNo.trim(),
+              OutputProductNo: values.outputProductNo.trim(),
+              QualifiedQuantity: values.qualifiedQuantity.trim(),
+              StepInfo: [
+                {
+                  StepID: '1',
+                  InputMaterialInfo: [
+                    {
+                      LabelNo: values.labelNo.trim(),
+                      Quantity: values.quantity.trim(),
+                      ProductNo: 'MAT-01',
+                      UomCode: 'KG',
+                    },
+                  ],
+                  Parameters: [{ ParamterCode: values.paramCode.trim(), Value: values.paramValue.trim() }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        LabelNo: values.labelNo.trim(),
+      }),
+    },
+  },
+  {
+    title: 'TrayBound',
+    hint: '托盘绑定。先放开工和工艺。OpFlag 1 绑定，2 解绑，3 空托盘校验。BindingFlag 填 false 时只校验不绑定。托盘号为空返回托盘号为空Container。',
+    endpoint: '/api/CZ2Mes/TrayBound',
+    snapshot: 'tray-bound',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      container: 'TRAY-01',
+      opFlag: '1',
+      bindingFlag: 'true',
+      serialNo: 'CELL-TEST-01',
+      slotID: '01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'container', label: '托盘号' },
+      { key: 'opFlag', label: '操作 1 绑定 2 解绑 3 空托盘' },
+      { key: 'bindingFlag', label: '是否真正绑定 true 或 false' },
+      { key: 'serialNo', label: '电芯码' },
+      { key: 'slotID', label: '槽位' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          Container: values.container.trim(),
+          BindingFlag: (values.bindingFlag ?? '').trim().toLowerCase() !== 'false',
+          OpFlag: Number(values.opFlag.trim() || '1'),
+          ProductInfo: [
+            {
+              SerialNo: values.serialNo.trim(),
+              SlotID: values.slotID.trim(),
+              IsRealFlag: true,
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({
+        EquipmentCode: equipment(values),
+        SerialNo: values.serialNo.trim(),
+        Container: values.container.trim(),
+      }),
+    },
+  },
+  {
+    title: 'SNBindCell',
+    hint: 'Type 0 是电芯绑顶盖：校验通过后直接成功，这一拍不写绑定表。Type 1 是模组绑电芯：把电芯的模组码改成 ProductSN，并写追溯。没传码时返回未传入电芯码或模组码。',
+    endpoint: '/api/CZ2Mes/SNBindCell',
+    snapshot: 'sn-bind',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      type: '0',
+      productSN: 'CELL-TEST-01',
+      serialNo: 'JZ-TEST-01',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'type', label: '类型 0 电芯 1 模组' },
+      { key: 'productSN', label: '顶盖码或模组码' },
+      { key: 'serialNo', label: '极组码或电芯码' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          Type: Number(values.type.trim() || '0'),
+          ProductSN: values.productSN.trim(),
+          SerialNos: [{ SerialNo: values.serialNo.trim() }],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({ EquipmentCode: equipment(values), SerialNo: values.productSN.trim() || values.serialNo.trim() }),
+    },
+  },
+  {
+    title: 'GetSerialNos',
+    hint: '喷码下发。BarcodeType 1 顶盖码、2 极组码、4 模组码、5 手工模组码。先放开工和工艺。顶盖码按规则表生成，不连 OPUI 页面。没有规则时返回未维护顶盖刻码校验规则表。',
+    endpoint: '/api/CZ2Mes/GetSerialNos',
+    snapshot: 'get-serial',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      barcodeType: '1',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'barcodeType', label: '编码类型 1 顶盖 2 极组 4 模组 5 手工模组' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          BarcodeType: values.barcodeType.trim(),
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
+  {
+    title: 'CheckSerialNos',
+    hint: '喷码确认。先在喷码下发页领一个码，把条码填到这里。CheckResult 为 true 时状态从 0 改成 1，为 false 时改成 2。回包里 SaveResult 为 true。',
+    endpoint: '/api/CZ2Mes/CheckSerialNos',
+    snapshot: 'check-serial',
+    defaults: {
+      software: '试验台上位机',
+      equipmentCode: 'TEST-PROD-01',
+      employeeNo: 'E001',
+      barcodeType: '1',
+      barcodeSN: '',
+      checkResult: 'true',
+    },
+    fields: [
+      { key: 'software', label: '上位机名' },
+      { key: 'equipmentCode', label: '设备号' },
+      { key: 'employeeNo', label: '工号' },
+      { key: 'barcodeType', label: '编码类型' },
+      { key: 'barcodeSN', label: '喷印流水号' },
+      { key: 'checkResult', label: '喷码结果 true 或 false' },
+    ],
+    build: (values) => ({
+      Software: values.software.trim(),
+      EquipmentInfo: [
+        {
+          EquipmentCode: equipment(values),
+          EmployeeNo: values.employeeNo.trim(),
+          BarcodeType: values.barcodeType.trim(),
+          BarcodeSNList: [
+            {
+              BarcodeSN: values.barcodeSN.trim(),
+              CheckResult: (values.checkResult ?? '').trim().toLowerCase() !== 'false',
+            },
+          ],
+        },
+      ],
+    }),
+    seed: {
+      label: '先放开工和工艺',
+      path: '/api/equipment-bench/seed-production',
+      build: (values) => ({ EquipmentCode: equipment(values) }),
+    },
+  },
 ]
 
 export function findActionBench(title: string) {

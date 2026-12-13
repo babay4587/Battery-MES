@@ -7,7 +7,7 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route("api/CZ2Mes")]
-public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material) : ControllerBase
+public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatusService equipment, MaterialHandlingService material, ProductionService production) : ControllerBase
 {
     [HttpPost("HeartBeat")]
     public IActionResult HeartBeat([FromBody] HeartBeatRequest? request)
@@ -97,5 +97,47 @@ public sealed class CZ2MesController(HeartBeatService heartbeats, EquipmentStatu
     public IActionResult MaterialCheck([FromBody] MaterialCheckRequest? request)
     {
         return new JsonResult(material.MaterialCheck(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("MoveIn")]
+    public IActionResult MoveIn([FromBody] MoveInRequest? request)
+    {
+        return new JsonResult(production.MoveIn(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("MoveOut")]
+    public IActionResult MoveOut([FromBody] MoveOutRequest? request)
+    {
+        return new JsonResult(production.MoveOut(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("OutputData")]
+    public IActionResult OutputData([FromBody] OutputDataRequest? request)
+    {
+        return new JsonResult(production.OutputData(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("TrayBound")]
+    public IActionResult TrayBound([FromBody] TrayBoundRequest? request)
+    {
+        return new JsonResult(production.TrayBound(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("SNBindCell")]
+    public IActionResult SNBindCell([FromBody] SnBindRequest? request)
+    {
+        return new JsonResult(production.SNBindCell(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("GetSerialNos")]
+    public IActionResult GetSerialNos([FromBody] GetSerialNosRequest? request)
+    {
+        return new JsonResult(production.GetSerialNos(request), HeartbeatJson.Options);
+    }
+
+    [HttpPost("CheckSerialNos")]
+    public IActionResult CheckSerialNos([FromBody] CheckSerialNosRequest? request)
+    {
+        return new JsonResult(production.CheckSerialNos(request), HeartbeatJson.Options);
     }
 }

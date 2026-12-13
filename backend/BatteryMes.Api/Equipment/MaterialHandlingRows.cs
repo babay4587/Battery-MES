@@ -45,6 +45,18 @@ public sealed class PrdResourceContent
     [SugarColumn(ColumnName = "ORDER_NO")]
     public string? OrderNo { get; set; }
 
+    [SugarColumn(ColumnName = "MATERIAL_CODE")]
+    public string? MaterialCode { get; set; }
+
+    [SugarColumn(ColumnName = "PROCESS_NID")]
+    public string? ProcessNid { get; set; }
+
+    [SugarColumn(ColumnName = "PROCESS_VERSION")]
+    public string? ProcessVersion { get; set; }
+
+    [SugarColumn(ColumnName = "CURR_OPERATION")]
+    public string? CurrOperation { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 }

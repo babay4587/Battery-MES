@@ -14,6 +14,12 @@ public sealed class EamDev
     [SugarColumn(ColumnName = "DEV_STATUS")]
     public string? DevStatus { get; set; }
 
+    [SugarColumn(ColumnName = "OPERATION")]
+    public string? Operation { get; set; }
+
+    [SugarColumn(ColumnName = "LINE")]
+    public string? Line { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 }

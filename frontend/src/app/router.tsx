@@ -28,6 +28,13 @@ const benchPaths: Record<string, string> = {
   PartUnLoad: 'bench/part-unload',
   PartLife: 'bench/part-life',
   MaterialCheck: 'bench/material-check',
+  MoveIn: 'bench/move-in',
+  MoveOut: 'bench/move-out',
+  OutputData: 'bench/output-data',
+  TrayBound: 'bench/tray-bound',
+  SNBindCell: 'bench/sn-bind',
+  GetSerialNos: 'bench/get-serial',
+  CheckSerialNos: 'bench/check-serial',
 }
 
 function benchPath(title: string) {

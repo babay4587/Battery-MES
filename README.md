@@ -11,6 +11,7 @@
 - 现场菜单「试验台」在「设备管理」下面。里面有心跳试验台、设备状态报文，以及上下料与寿命。心跳试验台：左边扮设备发心跳，右边入一条控机，中间按 1 到 4 看同一请求怎样从「暂无数据」变成带走控机，再变回「暂无数据」。入队是 `POST /api/heartbeat-bench/controls`，要登录。
 - 设备状态报文已重写：`ClearEquipHeartBeatStatus`、`EquipStatus`、`EquipAlert`、`EquipRunRequest`、`EqptParaCHNG`、`EqptCtrl`、`ChannelCtrlFeedback`、`EquipControl`。都在 `POST /api/CZ2Mes/{动作}`。试验台页面可以手动发送，并看回包和库里的结果。运行请求这一版只看已上报的设备状态，不做到齐套检查。通道启停反馈只回成功。
 - 上下料与寿命已重写：`MaterialLoad`、`MaterialUnload`、`PartLoad`、`PartUnLoad`、`PartLife`、`MaterialCheck`。都在 `POST /api/CZ2Mes/{动作}`，字段名保持原来的大小写。试验台各有一页，路径是 `/bench/material-load`、`/bench/material-unload`、`/bench/part-load`、`/bench/part-unload`、`/bench/part-life`、`/bench/material-check`。前四个是设备回执：先放一条待反馈记录（队列状态 2、执行参数状态 1），再发送。上机和零部件上机在结果为 true 时把执行参数改成 3，结果为 false 时改成 4，队列都改成 3。下机不看成功失败，队列和执行参数都改成 3。零部件寿命把剩余寿命改成上报值，并记一条履历；设备不存在时返回「设备不存在」。物料校验按标签对库存和当前设备的工序 BOM，通过后写上料记录，库存上料数量记成剩余数量。在制上料、下料、零部件装拆这一版不调用。齐套、维修工单、停机按天拆分没有做。建表在 `database/004_material_handling.sql`，接口启动时执行。
+- 生产报文已重写：`MoveIn`、`MoveOut`、`OutputData`、`TrayBound`、`SNBindCell`、`GetSerialNos`、`CheckSerialNos`。都在 `POST /api/CZ2Mes/{动作}`。试验台路径是 `/bench/move-in`、`/bench/move-out`、`/bench/output-data`、`/bench/tray-bound`、`/bench/sn-bind`、`/bench/get-serial`、`/bench/check-serial`。入站先查设备在制工单，没有则返回请先开工；通过后写在制和过站。出站把工序状态改成已出站，并记下参数。电极产出在有在制工单时写产出、追溯和参数，并扣消耗标签库存。托盘绑定支持绑定、解绑和空托盘校验。电芯绑顶盖这一拍只校验，模组绑电芯会改电芯上的模组码并写追溯。喷码下发按编码类型生成顶盖码、极组码或模组码；顶盖码和极组码按规则表生成，不连 OPUI 页面。喷码确认把成功码改成已使用，失败码改成报废。工单继承、匀浆专用扣料、Marking 入站拦截记录这一版没有做。建表在 `database/005_production.sql`，接口启动时执行。
 
 ## 本机运行
 

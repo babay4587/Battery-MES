@@ -36,6 +36,18 @@ public static class DatabaseBootstrap
             }
         }
 
+        EnsureColumn(db, "EAM_DEV", "OPERATION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "EAM_DEV", "LINE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_RESOURCE_CONTENT", "MATERIAL_CODE", "VARCHAR(128) NULL");
+        EnsureColumn(db, "PRD_RESOURCE_CONTENT", "PROCESS_NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_RESOURCE_CONTENT", "PROCESS_VERSION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_RESOURCE_CONTENT", "CURR_OPERATION", "VARCHAR(64) NULL");
+        db.Ado.ExecuteCommand("""
+            CREATE OR REPLACE VIEW V_PRD_RESOURCE_CONTENT AS
+            SELECT NID, EQUIPMENT_CODE, ORDER_NO, MATERIAL_CODE, PROCESS_NID, PROCESS_VERSION, CURR_OPERATION, DELETE_FLAG
+            FROM PRD_RESOURCE_CONTENT
+            """);
+
         SeedLevels(db);
         SeedAdmin(db, configuration, logger);
         logger.LogInformation("MySQL 已就绪，登录表和工厂模型表已检查");
@@ -115,6 +127,17 @@ public static class DatabaseBootstrap
         }).ExecuteCommand();
         db.Insertable(new SysUserRole { UserId = userId, RoleId = roleId }).ExecuteCommand();
         logger.LogInformation("已创建初始管理员 {LoginName}", loginName);
+    }
+
+    private static void EnsureColumn(ISqlSugarClient db, string table, string column, string definition)
+    {
+        var exists = db.Ado.GetInt(
+            "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = @table AND COLUMN_NAME = @column",
+            new { table, column });
+        if (exists == 0)
+        {
+            db.Ado.ExecuteCommand($"ALTER TABLE `{table}` ADD COLUMN `{column}` {definition}");
+        }
     }
 
     private static IEnumerable<string> SplitStatements(string script)
