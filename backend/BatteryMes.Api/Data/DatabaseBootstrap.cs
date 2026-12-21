@@ -61,6 +61,17 @@ public static class DatabaseBootstrap
             SET PROCESS_OP_NID = NID
             WHERE PROCESS_OP_NID IS NULL OR PROCESS_OP_NID = ''
             """);
+        EnsureOrderMasterColumns(db);
+        db.Ado.ExecuteCommand("""
+            UPDATE POM_ORDER
+            SET NID = ORDER_NO
+            WHERE NID IS NULL OR NID = ''
+            """);
+        db.Ado.ExecuteCommand("""
+            UPDATE POM_ORDER_LINK
+            SET ID = NID
+            WHERE ID IS NULL OR ID = ''
+            """);
         EnsureColumn(db, "PRD_PARA_CELL", "PARAM_NAME", "VARCHAR(200) NULL");
         EnsureColumn(db, "PRD_PARA_CELL", "TARGET_VALUE", "VARCHAR(128) NULL");
         EnsureColumn(db, "PRD_PARA_CELL", "UPPER_VALUE", "VARCHAR(64) NULL");
@@ -289,6 +300,107 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD6", "VARCHAR(200) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD7", "DECIMAL(18,6) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD8", "DECIMAL(18,6) NULL");
+    }
+
+    private static void EnsureOrderMasterColumns(ISqlSugarClient db)
+    {
+        EnsureColumn(db, "POM_ORDER", "NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "PLANT", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER", "ORDER_LINE_NO", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER", "PLAN_START_DATE", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "PLAN_END_DATE", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "QUANTITY", "DECIMAL(18,5) NULL");
+        EnsureColumn(db, "POM_ORDER", "BASIC_UOM", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER", "MRP_CONTROLLER", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER", "MANAGER", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER", "STOCK_LOCATION", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER", "DELIVERY_OVER_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER", "DELIVERY_OVER_LIMIT", "FLOAT NULL");
+        EnsureColumn(db, "POM_ORDER", "DELIVERY_FINISH_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER", "CUSTOMER_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "SHIP_COSTOMER_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "SHIP_COSTOMER_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "POM_ORDER", "CUSTOMER_REFER", "VARCHAR(200) NULL");
+        EnsureColumn(db, "POM_ORDER", "BOM_VERSION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "UNLOAD_POINT", "VARCHAR(200) NULL");
+        EnsureColumn(db, "POM_ORDER", "ORDER_STATUS", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "DELETE_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER", "TYPE", "INT NULL");
+        EnsureColumn(db, "POM_ORDER", "LINE_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "PRIORITY", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "SALE_ORDER_ITEM", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "SALE_ORDER_FINISH_DATE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "SALE_ORDER_DESC", "TEXT NULL");
+        EnsureColumn(db, "POM_ORDER", "ACT_END_DATE", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "IS_HAS_CHANGED", "INT NULL");
+        EnsureColumn(db, "POM_ORDER", "BASE_ORDER_NO", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "K_UPPER_VALUE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "K_LOWER_VALUE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER", "DO_STATUS", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER", "DO_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "DO_MESSAGE", "VARCHAR(255) NULL");
+        EnsureColumn(db, "POM_ORDER", "RETRY_NUM", "DECIMAL(18,6) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER", "MES_ORDER_STATUS", "INT NOT NULL DEFAULT 0");
+
+        EnsureColumn(db, "POM_ORDER_LINK", "ID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "MES_ORDER_STATUS", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "IS_STOP", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "STOP_DESC", "VARCHAR(200) NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "PLANNED_OUTPUT", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "COMPLETED_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "WIP_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "WIS_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "UNWIS_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "OK_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "NG_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "B_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "SCRAP_QUANTITY", "DECIMAL(18,5) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_LINK", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "MODIFY_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "CONTAINER_NUM", "INT NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "GRADE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER_LINK", "BATCH", "VARCHAR(64) NULL");
+
+        EnsureColumn(db, "POM_ORDER_BOM", "LINE_NO", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "MATERIAL_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "BASIC_QUANTITY", "DOUBLE NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "BASIC_UOM", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "BOM_QUANTITY", "DOUBLE NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "ATTRITION_RATE", "DOUBLE NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "ATTRITION_OPERATION", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "ISSUING_PLANT", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "FEED_LOCATION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "CONSUMED_QUANTITY", "DOUBLE NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "MOVE_TYPE", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "VIRTUAL_FLAG", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "RECOIL_FLAG", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "BULK_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "B_PRODUCT_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "FULL_DELIVERY_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "DELETE_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "ALTER_GROUP", "VARCHAR(32) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "PRIORITY", "BIGINT NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "USE_POSSIBILITY", "BIGINT NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "PARENT_MATERIAL", "VARCHAR(64) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "MAIN_MARK", "VARCHAR(8) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "POM_ORDER_BOM", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "POM_ORDER_BOM", "MODIFY_TIME", "DATETIME NULL");
     }
 
     private static void EnsureColumn(ISqlSugarClient db, string table, string column, string definition)
