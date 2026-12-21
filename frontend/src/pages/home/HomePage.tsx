@@ -9,7 +9,7 @@ export function HomePage() {
   return (
     <section>
       <h1 className="page-title">应用大厅</h1>
-      <p className="page-hint">基础数据可以维护单位和物料。工艺数据可以维护工序、工艺路线和制造 BOM。工单管理可以手工建单并发布。业务模型可以维护工厂树。现场里的试验台可以手动发送心跳、设备状态、上下料、生产、工艺、质量、工单、其它设备报文，以及探测和 Common 入站。其余入口仍是占位。</p>
+      <p className="page-hint">基础数据可以维护单位和物料。工艺数据可以维护工序、工艺路线和制造 BOM。工单管理可以手工建单、发布并开工。业务模型可以维护工厂树。现场里的试验台可以手动发送心跳、设备状态、上下料、生产、工艺、质量、工单、其它设备报文，以及探测和 Common 入站。其余入口仍是占位。</p>
       <div className="app-grid">
         {navGroups.flatMap((group) =>
           cards(group.items).map((item) => {

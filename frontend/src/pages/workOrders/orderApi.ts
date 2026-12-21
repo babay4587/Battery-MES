@@ -18,6 +18,7 @@ export type PomOrder = {
   customerName: string | null
   type: number | null
   mesOrderStatus: number
+  actStartDate: string | null
   processNid: string | null
   processCode: string | null
   processVersion: string | null
@@ -108,6 +109,10 @@ export function deleteOrder(orderNo: string) {
 
 export function publishOrder(orderNo: string) {
   return api<PomOrder>(`/api/orders/${encodeURIComponent(orderNo)}/publish`, { method: 'POST' })
+}
+
+export function startOrder(orderNo: string) {
+  return api<PomOrder>(`/api/orders/${encodeURIComponent(orderNo)}/start`, { method: 'POST' })
 }
 
 export function queryOrderOperations(orderNo: string) {

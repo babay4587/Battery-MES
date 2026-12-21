@@ -138,6 +138,44 @@ public sealed class PomOrderService(ISqlSugarClient db)
         return Map(order);
     }
 
+    public PomOrderDto Start(string orderNo, string user)
+    {
+        var order = FindActive(orderNo);
+        if (order.MesOrderStatus != 1)
+        {
+            throw new AppException(400, "工单状态非发布，不允许开工");
+        }
+
+        var link = FindLink(orderNo) ?? throw new AppException(400, "工单还没有工艺路线，不能开工");
+        if (string.IsNullOrWhiteSpace(link.ProcessNid))
+        {
+            throw new AppException(400, "请先选择工艺路线再开工");
+        }
+
+        if (link.IsStop == 1)
+        {
+            throw new AppException(400, "工单已暂停，不能开工");
+        }
+
+        var hasOperation = db.Queryable<PomOrderOperation>().Any(item => item.OrderNo == orderNo && item.DeleteFlag == 0);
+        if (!hasOperation)
+        {
+            throw new AppException(400, "工艺路线还没有工序，不能开工");
+        }
+
+        var now = DateTime.Now;
+        order.MesOrderStatus = 3;
+        order.ActStartDate ??= now;
+        order.ModifyBy = user;
+        order.ModifyTime = now;
+        db.Updateable(order).ExecuteCommand();
+        link.MesOrderStatus = 3;
+        link.ModifyBy = user;
+        link.ModifyTime = now;
+        db.Updateable(link).ExecuteCommand();
+        return Map(order);
+    }
+
     public IReadOnlyList<PomOrderOperationDto> Operations(string orderNo)
     {
         FindActive(orderNo);
@@ -442,6 +480,7 @@ public sealed class PomOrderService(ISqlSugarClient db)
             order.CustomerName,
             order.Type,
             order.MesOrderStatus,
+            order.ActStartDate,
             link?.ProcessNid,
             process?.ProcessCode,
             process?.ProcessVersion);

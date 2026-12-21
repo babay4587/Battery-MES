@@ -17,6 +17,7 @@ public sealed record PomOrderDto(
     string? CustomerName,
     int? Type,
     int MesOrderStatus,
+    DateTime? ActStartDate,
     string? ProcessNid,
     string? ProcessCode,
     string? ProcessVersion);

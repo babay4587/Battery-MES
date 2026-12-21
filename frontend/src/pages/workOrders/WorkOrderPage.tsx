@@ -6,6 +6,7 @@ import {
   createOrder,
   deleteOrder,
   publishOrder,
+  startOrder,
   queryBomOptions,
   queryOrderBoms,
   queryOrderOperations,
@@ -175,10 +176,11 @@ export function WorkOrderPage() {
     { title: '工艺路线', dataIndex: 'processCode', width: 140, render: (value: string | null, row) => (value ? `${value} ${row.processVersion ?? ''}` : '—') },
     { title: 'BOM 版本', dataIndex: 'bomVersion', width: 100, render: (value: string | null) => value || '—' },
     { title: '状态', dataIndex: 'mesOrderStatus', width: 80, render: (value: number) => statusLabel(value) },
+    { title: '实际开工', dataIndex: 'actStartDate', width: 160, render: (value: string | null) => (value ? value.replace('T', ' ').slice(0, 19) : '—') },
     {
       title: '操作',
       key: 'actions',
-      width: 200,
+      width: 240,
       render: (_, row) => (
         <Space>
           {row.mesOrderStatus === 0 ? (
@@ -207,6 +209,13 @@ export function WorkOrderPage() {
               </Button>
             </Popconfirm>
           ) : null}
+          {row.mesOrderStatus === 1 ? (
+            <Popconfirm title="开工这张工单？" okText="开工" cancelText="取消" onConfirm={() => void start(row.orderNo)}>
+              <Button size="small" type="link" onClick={(event) => event.stopPropagation()}>
+                开工
+              </Button>
+            </Popconfirm>
+          ) : null}
         </Space>
       ),
     },
@@ -215,7 +224,7 @@ export function WorkOrderPage() {
   return (
     <section>
       <h1 className="page-title">工单管理</h1>
-      <p className="page-hint">手工建生产订单。先选产品和工艺路线，保存后是新建，发布后才能给现场用。刷新后仍从数据库读取。</p>
+      <p className="page-hint">手工建生产订单。先选产品和工艺路线，保存后是新建，发布后可以开工。开工后状态变成在制。刷新后仍从数据库读取。</p>
       <div className="panel master-panel">
         <div className="query-bar">
           <Input size="small" allowClear placeholder="工单号" value={orderNo} onChange={(event) => setOrderNo(event.target.value)} onPressEnter={() => void reload(1, pageSize)} />
@@ -441,6 +450,16 @@ export function WorkOrderPage() {
       await reload()
     } catch (error) {
       message.error(error instanceof Error ? error.message : '发布失败')
+    }
+  }
+
+  async function start(currentOrderNo: string) {
+    try {
+      await startOrder(currentOrderNo)
+      message.success('已开工')
+      await reload()
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : '开工失败')
     }
   }
 

@@ -67,6 +67,12 @@ public sealed class PomOrderController(PomOrderService orders) : ControllerBase
         return orders.Publish(orderNo, CurrentUser());
     }
 
+    [HttpPost("{orderNo}/start")]
+    public ActionResult<PomOrderDto> Start(string orderNo)
+    {
+        return orders.Start(orderNo, CurrentUser());
+    }
+
     [HttpGet("{orderNo}/operations")]
     public ActionResult<IReadOnlyList<PomOrderOperationDto>> Operations(string orderNo)
     {

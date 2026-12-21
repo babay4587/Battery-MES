@@ -71,7 +71,7 @@ export const navGroups: NavGroup[] = [
       {
         label: '工单管理',
         path: '/work-orders',
-        hint: '手工建生产订单，保存后发布。',
+        hint: '手工建生产订单，发布后开工。',
         icon: ProfileOutlined,
       },
       {
