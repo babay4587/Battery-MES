@@ -55,6 +55,12 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PRD_RESOURCE_CONTENT", "LOT_NO2", "VARCHAR(128) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "PROCESS_OP_NID", "VARCHAR(64) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPERATION_NAME", "VARCHAR(200) NULL");
+        EnsureProcessMasterColumns(db);
+        db.Ado.ExecuteCommand("""
+            UPDATE PDM_PROCESS_OPERATION
+            SET PROCESS_OP_NID = NID
+            WHERE PROCESS_OP_NID IS NULL OR PROCESS_OP_NID = ''
+            """);
         EnsureColumn(db, "PRD_PARA_CELL", "PARAM_NAME", "VARCHAR(200) NULL");
         EnsureColumn(db, "PRD_PARA_CELL", "TARGET_VALUE", "VARCHAR(128) NULL");
         EnsureColumn(db, "PRD_PARA_CELL", "UPPER_VALUE", "VARCHAR(64) NULL");
@@ -201,6 +207,88 @@ public static class DatabaseBootstrap
         }).ExecuteCommand();
         db.Insertable(new SysUserRole { UserId = userId, RoleId = roleId }).ExecuteCommand();
         logger.LogInformation("已创建初始管理员 {LoginName}", loginName);
+    }
+
+    private static void EnsureProcessMasterColumns(ISqlSugarClient db)
+    {
+        EnsureColumn(db, "PDM_PROCESS", "PLANT", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PRODUCTION_LINE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "MATERIAL_TYPE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "MATERIAL_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "MATERIAL_GROUP_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PROCESS_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "BOM_VERSION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "WORK_INSTRUCTION_ID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PROCESS_TYPE", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS", "TOTAL_WATT_HOUR", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "COMPLETENESS", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "STARTIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "ENDTIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PARENT_PRODUCT_REVISION", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PARENT_PRODUCT_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "PARENT_OPERATION_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "DO_STATUS", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "DO_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "ERROR_MESSAGE", "TEXT NULL");
+        EnsureColumn(db, "PDM_PROCESS", "ERROR_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "RETRY_NUM", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "PDM_PROCESS", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "MODIFY_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD1", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD2", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD3", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD4", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD5", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD6", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD7", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS", "FIELD8", "DECIMAL(18,6) NULL");
+
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPERATION_DESC", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_LAST", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_FIRST", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "NEXT_PROCESS_OP_NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "PREVIOUS_PROCESS_OP_NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "WORK_CENTER_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "WORK_CENTER_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "PRODUCTION_LINE_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "PRODUCTION_LINE_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "DURING_TIME", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPTIMUM_RATE", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FEEDING_MODE", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "WORK_SECTION_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "WORK_SECTION_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPERATION_TYPE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPERATION_TYPE_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "REWORK_NUM", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "CONTROL_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_BOTTLENECK_OPERATION", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "STANDARD_TIME", "DOUBLE NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "PREPARE_TIME", "DOUBLE NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "MOVE_TIME", "DOUBLE NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_SELF_OPERATION", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_MUST_OPERATION", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_AUTO_OPERATION", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "IS_KEY_OPERATION", "INT NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "MODIFY_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD1", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD2", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD3", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD4", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD5", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD6", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD7", "DECIMAL(18,6) NULL");
+        EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD8", "DECIMAL(18,6) NULL");
     }
 
     private static void EnsureColumn(ISqlSugarClient db, string table, string column, string definition)

@@ -564,6 +564,14 @@ select:focus-visible {
   width: 180px;
 }
 
+.detail-block {
+  margin-top: 16px;
+}
+
+.selected-row td {
+  background: #e7f3f1 !important;
+}
+
 .panel-toolbar {
   display: flex;
   align-items: center;

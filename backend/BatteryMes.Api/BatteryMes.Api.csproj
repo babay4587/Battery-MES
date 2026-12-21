@@ -23,6 +23,7 @@
     <None Include="..\..\database\008_other_device.sql" Link="Sql\008_other_device.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\009_probe_common.sql" Link="Sql\009_probe_common.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\010_material_master.sql" Link="Sql\010_material_master.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\011_process_master.sql" Link="Sql\011_process_master.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

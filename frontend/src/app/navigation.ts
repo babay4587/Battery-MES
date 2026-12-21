@@ -3,6 +3,7 @@ import {
   ApartmentOutlined,
   AppstoreOutlined,
   DatabaseOutlined,
+  ClusterOutlined,
   InboxOutlined,
   PlayCircleOutlined,
   ProfileOutlined,
@@ -43,6 +44,12 @@ export const navGroups: NavGroup[] = [
         path: '/master-data',
         hint: '维护单位和物料主数据。工厂日历以后再放。',
         icon: DatabaseOutlined,
+      },
+      {
+        label: '工艺数据',
+        path: '/process-data',
+        hint: '维护工序、工艺路线和制造 BOM。',
+        icon: ClusterOutlined,
       },
       {
         label: '业务模型',
