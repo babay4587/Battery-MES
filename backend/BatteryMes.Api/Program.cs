@@ -5,6 +5,7 @@ using BatteryMes.Api.Auth;
 using BatteryMes.Api.Data;
 using BatteryMes.Api.Equipment;
 using BatteryMes.Api.Factory;
+using BatteryMes.Api.MasterData;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
@@ -24,7 +25,7 @@ if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32
     throw new InvalidOperationException("Jwt:Key 至少需要 32 个字节");
 }
 
-builder.Services.AddSingleton<ISqlSugarClient>(_ => new SqlSugarClient(new ConnectionConfig
+builder.Services.AddSingleton<ISqlSugarClient>(_ => new SqlSugarScope(new ConnectionConfig
 {
     ConnectionString = connectionString,
     DbType = DbType.MySql,
@@ -43,6 +44,8 @@ builder.Services.AddScoped<QualityProcessService>();
 builder.Services.AddScoped<OrderFeedbackService>();
 builder.Services.AddScoped<OtherDeviceService>();
 builder.Services.AddScoped<ProbeCommonService>();
+builder.Services.AddScoped<BasUnitService>();
+builder.Services.AddScoped<BasMaterialService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {

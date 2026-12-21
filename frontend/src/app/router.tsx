@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from './RequireAuth'
 import { AppShell } from '../layouts/AppShell'
 import { FactoryModelPage } from '../pages/factory/FactoryModelPage'
+import { MasterDataPage } from '../pages/masterData/MasterDataPage'
 import { ActionBenchPage } from '../pages/equipment/ActionBenchPage'
 import { actionBenches } from '../pages/equipment/actionBenches'
 import { HeartbeatBenchPage } from '../pages/equipment/HeartbeatBenchPage'
@@ -84,7 +85,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'master-data', element: place('/master-data') },
+      { path: 'master-data', element: <MasterDataPage /> },
       { path: 'business-model', element: <FactoryModelPage /> },
       { path: 'production-plan', element: place('/production-plan') },
       { path: 'work-orders', element: place('/work-orders') },

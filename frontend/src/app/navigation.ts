@@ -41,7 +41,7 @@ export const navGroups: NavGroup[] = [
       {
         label: '基础数据',
         path: '/master-data',
-        hint: '物料、单位、工厂日历等主数据以后放在这里。',
+        hint: '维护单位和物料主数据。工厂日历以后再放。',
         icon: DatabaseOutlined,
       },
       {

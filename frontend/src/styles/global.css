@@ -548,6 +548,22 @@ select:focus-visible {
   min-width: 0;
 }
 
+.master-panel {
+  margin-top: 16px;
+}
+
+.query-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.query-bar .ant-input-affix-wrapper,
+.query-bar .ant-input {
+  width: 180px;
+}
+
 .panel-toolbar {
   display: flex;
   align-items: center;
