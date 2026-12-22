@@ -3,6 +3,7 @@ import type { ColumnsType } from 'antd/es/table'
 import { useEffect, useState } from 'react'
 import type { MaterialOption } from './processApi'
 import {
+  copyRecipe,
   createRecipe,
   createRecipeStep,
   queryRecipeMaterialOptions,
@@ -56,6 +57,7 @@ export function RecipePanel() {
   const [loading, setLoading] = useState(false)
   const [detailLoading, setDetailLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [copying, setCopying] = useState<string | null>(null)
   const [editor, setEditor] = useState<{ mode: 'create' | 'edit'; current: PdmRecipe | null } | null>(null)
   const [stepEditor, setStepEditor] = useState<{ mode: 'create' | 'edit'; current: PdmRecipeStep | null } | null>(null)
   const [form] = Form.useForm<SavePdmRecipe>()
@@ -228,14 +230,46 @@ export function RecipePanel() {
     {
       title: '操作',
       key: 'actions',
-      width: 90,
+      width: 140,
       render: (_, row) => (
-        <Button size="small" type="link" onClick={() => setEditor({ mode: 'edit', current: row })}>
-          编辑
-        </Button>
+        <Space>
+          <Button size="small" type="link" onClick={() => setEditor({ mode: 'edit', current: row })}>
+            编辑
+          </Button>
+          <Button
+            size="small"
+            type="link"
+            loading={copying === row.recipeNid}
+            onClick={(event) => {
+              event.stopPropagation()
+              void copy(row)
+            }}
+          >
+            复制
+          </Button>
+        </Space>
       ),
     },
   ]
+
+  async function copy(row: PdmRecipe) {
+    setCopying(row.recipeNid)
+    try {
+      const saved = await copyRecipe(row.recipeNid)
+      message.success(`已复制为 ${saved.recipeCode}`)
+      setRecipeCode(saved.recipeCode ?? '')
+      setRecipeName('')
+      setMaterialCode('')
+      setProcessCode('')
+      await reload(1, pageSize, saved.recipeCode ?? '', '', '', '')
+      setSelected(saved)
+      await loadSteps(saved.recipeNid)
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : '复制失败')
+    } finally {
+      setCopying(null)
+    }
+  }
 
   const stepColumns: ColumnsType<PdmRecipeStep> = [
     { title: '顺序', dataIndex: 'stepSequence', width: 70 },
@@ -287,7 +321,7 @@ export function RecipePanel() {
         loading={loading}
         columns={columns}
         dataSource={rows}
-        scroll={{ x: 1200 }}
+        scroll={{ x: 1280 }}
         rowClassName={(row) => (selected?.recipeNid === row.recipeNid ? 'selected-row' : '')}
         onRow={(row) => ({
           onClick: () => {

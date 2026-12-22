@@ -59,7 +59,7 @@ export function ProcessDataPage() {
   return (
     <section>
       <h1 className="page-title">工艺数据</h1>
-      <p className="page-hint">维护工序、工艺路线、制造 BOM 和配方。先建工序和物料，再挂到工艺路线和 BOM 上，最后按工艺工序维护配方。刷新后仍从数据库读取。</p>
+      <p className="page-hint">维护工序、工艺路线、制造 BOM 和配方。先建工序和物料，再挂到工艺路线和 BOM 上，最后按工艺工序维护配方。配方可以复制，步骤会一起带过去。刷新后仍从数据库读取。</p>
       <div className="panel master-panel">
         <Tabs
           items={[

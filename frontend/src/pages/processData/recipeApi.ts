@@ -129,6 +129,10 @@ export function updateRecipe(recipeNid: string, body: SavePdmRecipe) {
   return api<PdmRecipe>(`/api/recipes/${recipeNid}`, { method: 'PUT', body: JSON.stringify(body) })
 }
 
+export function copyRecipe(recipeNid: string) {
+  return api<PdmRecipe>(`/api/recipes/${recipeNid}/copy`, { method: 'POST' })
+}
+
 export function queryRecipeSteps(recipeNid: string) {
   return api<PdmRecipeStep[]>(`/api/recipes/${recipeNid}/steps`)
 }

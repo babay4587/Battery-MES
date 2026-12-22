@@ -114,6 +114,58 @@ public sealed class PdmRecipeService(ISqlSugarClient db)
         return Map(row);
     }
 
+    public PdmRecipeDto Copy(string recipeNid, string user)
+    {
+        var source = FindActive(recipeNid);
+        var recipeCode = NextRecipeCode(source.RecipeCode);
+        var nid = Guid.NewGuid().ToString();
+        var now = DateTime.Now;
+        var row = new PdmRecipeMaster
+        {
+            RecipeNid = nid,
+            Plant = source.Plant,
+            RecipeCode = recipeCode,
+            RecipeName = source.RecipeName,
+            MaterialCode = source.MaterialCode,
+            MaterialName = source.MaterialName,
+            ProcessNid = source.ProcessNid,
+            ProcessVersion = source.ProcessVersion,
+            ProcessOpNid = source.ProcessOpNid,
+            Status = 0,
+            Remark = source.Remark,
+            DeleteFlag = 0,
+            ArchiveFlag = 0,
+            CreateBy = user,
+            CreateTime = now,
+        };
+
+        var steps = db.Queryable<PdmRecipeStepMaster>()
+            .Where(item => item.DeleteFlag == 0 && item.RecipeNid == recipeNid)
+            .OrderBy(item => item.StepSequence)
+            .ToList()
+            .Select(item => CloneStep(item, nid, user, now))
+            .ToList();
+
+        try
+        {
+            db.Ado.BeginTran();
+            db.Insertable(row).ExecuteCommand();
+            if (steps.Count > 0)
+            {
+                db.Insertable(steps).ExecuteCommand();
+            }
+
+            db.Ado.CommitTran();
+        }
+        catch
+        {
+            db.Ado.RollbackTran();
+            throw;
+        }
+
+        return Map(row);
+    }
+
     public IReadOnlyList<PdmRecipeStepDto> Steps(string recipeNid)
     {
         FindActive(recipeNid);
@@ -393,6 +445,63 @@ public sealed class PdmRecipeService(ISqlSugarClient db)
         {
             throw new AppException(400, "同一工步类型的执行顺序已存在");
         }
+    }
+
+    private string NextRecipeCode(string? sourceCode)
+    {
+        for (var attempt = 0; attempt < 5; attempt++)
+        {
+            var recipeCode = $"P{DateTime.Now:yyMMddHHmmssfff}";
+            if (!string.Equals(recipeCode, sourceCode, StringComparison.Ordinal) &&
+                !db.Queryable<PdmRecipeMaster>().Any(item => item.DeleteFlag == 0 && item.RecipeCode == recipeCode))
+            {
+                return recipeCode;
+            }
+
+            Thread.Sleep(2);
+        }
+
+        throw new AppException(400, "配方编号已存在");
+    }
+
+    private static PdmRecipeStepMaster CloneStep(PdmRecipeStepMaster source, string recipeNid, string user, DateTime now)
+    {
+        var nid = Guid.NewGuid().ToString();
+        return new PdmRecipeStepMaster
+        {
+            Nid = nid,
+            RecipeStepNid = nid,
+            RecipeNid = recipeNid,
+            StepSequence = source.StepSequence,
+            StepClass = source.StepClass,
+            StepType = source.StepType,
+            MaterialCode = source.MaterialCode,
+            MaterialName = source.MaterialName,
+            Quantity = source.Quantity,
+            BasicUom = source.BasicUom,
+            FeedingPortNo = source.FeedingPortNo,
+            ParamCode = source.ParamCode,
+            ParamDesc = source.ParamDesc,
+            ParamType = source.ParamType,
+            ParamName = source.ParamName,
+            ValueType = source.ValueType,
+            TargetValue = source.TargetValue,
+            ControlMidvalue = source.ControlMidvalue,
+            UpperValue = source.UpperValue,
+            LowerValue = source.LowerValue,
+            UpperControlLimit = source.UpperControlLimit,
+            LowerControlLimit = source.LowerControlLimit,
+            ParamLevel = source.ParamLevel,
+            UpperControlSymbol = source.UpperControlSymbol,
+            LowerControlSymbol = source.LowerControlSymbol,
+            UpperValueSymbol = source.UpperValueSymbol,
+            LowerValueSymbol = source.LowerValueSymbol,
+            IsUpload = source.IsUpload,
+            DeleteFlag = 0,
+            ArchiveFlag = 0,
+            CreateBy = user,
+            CreateTime = now,
+        };
     }
 
     private int NextSequence(string recipeNid)

@@ -60,6 +60,12 @@ public sealed class PdmRecipeController(PdmRecipeService recipes) : ControllerBa
         return recipes.Update(recipeNid, request, CurrentUser());
     }
 
+    [HttpPost("{recipeNid}/copy")]
+    public ActionResult<PdmRecipeDto> Copy(string recipeNid)
+    {
+        return recipes.Copy(recipeNid, CurrentUser());
+    }
+
     [HttpGet("{recipeNid}/steps")]
     public ActionResult<IReadOnlyList<PdmRecipeStepDto>> Steps(string recipeNid)
     {
