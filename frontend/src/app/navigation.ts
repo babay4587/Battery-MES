@@ -77,7 +77,7 @@ export const navGroups: NavGroup[] = [
       {
         label: '生产执行',
         path: '/execution',
-        hint: '进出站和现场作业以后放在这里。',
+        hint: '在已开工工单上给电芯进站、出站，并查询在制品。',
         icon: PlayCircleOutlined,
       },
     ],

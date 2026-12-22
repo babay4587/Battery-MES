@@ -220,6 +220,27 @@ public sealed class PrdWipCell
     [SugarColumn(ColumnName = "EQUIPMENT_CODE")]
     public string? EquipmentCode { get; set; }
 
+    [SugarColumn(ColumnName = "MATERIAL_NAME")]
+    public string? MaterialName { get; set; }
+
+    [SugarColumn(ColumnName = "ORDER_TYPE")]
+    public string? OrderType { get; set; }
+
+    [SugarColumn(ColumnName = "IN_TIME")]
+    public DateTime? InTime { get; set; }
+
+    [SugarColumn(ColumnName = "OUT_TIME")]
+    public DateTime? OutTime { get; set; }
+
+    [SugarColumn(ColumnName = "OP_TYPE")]
+    public int? OpType { get; set; }
+
+    [SugarColumn(ColumnName = "CREATE_BY")]
+    public string? CreateBy { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_BY")]
+    public string? ModifyBy { get; set; }
+
     [SugarColumn(ColumnName = "DELETE_FLAG")]
     public int DeleteFlag { get; set; }
 

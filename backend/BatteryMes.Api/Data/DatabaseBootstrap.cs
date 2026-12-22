@@ -96,6 +96,13 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PRD_WIP_CELL", "RETURN_OPERATION", "VARCHAR(64) NULL");
         EnsureColumn(db, "PRD_WIP_CELL", "REWORK_STATUS", "VARCHAR(32) NULL");
         EnsureColumn(db, "PRD_WIP_CELL", "IS_B", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "PRD_WIP_CELL", "MATERIAL_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "ORDER_TYPE", "VARCHAR(32) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "IN_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "OUT_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "OP_TYPE", "INT NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "CREATE_BY", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PRD_WIP_CELL", "MODIFY_BY", "VARCHAR(64) NULL");
         EnsureColumn(db, "SYSTEMCFGDETAIL", "CFGDETAILVALUE2", "VARCHAR(128) NULL");
         EnsureColumn(db, "RP_PARAM_COLLECT", "LINE", "VARCHAR(64) NULL");
         EnsureColumn(db, "RP_PARAM_COLLECT", "MATERIAL_CODE", "VARCHAR(128) NULL");

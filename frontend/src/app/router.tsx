@@ -5,6 +5,7 @@ import { FactoryModelPage } from '../pages/factory/FactoryModelPage'
 import { MasterDataPage } from '../pages/masterData/MasterDataPage'
 import { ProcessDataPage } from '../pages/processData/ProcessDataPage'
 import { WorkOrderPage } from '../pages/workOrders/WorkOrderPage'
+import { ExecutionPage } from '../pages/execution/ExecutionPage'
 import { ActionBenchPage } from '../pages/equipment/ActionBenchPage'
 import { actionBenches } from '../pages/equipment/actionBenches'
 import { HeartbeatBenchPage } from '../pages/equipment/HeartbeatBenchPage'
@@ -92,7 +93,7 @@ export const router = createBrowserRouter([
       { path: 'business-model', element: <FactoryModelPage /> },
       { path: 'production-plan', element: place('/production-plan') },
       { path: 'work-orders', element: <WorkOrderPage /> },
-      { path: 'execution', element: place('/execution') },
+      { path: 'execution', element: <ExecutionPage /> },
       { path: 'material', element: place('/material') },
       { path: 'quality', element: place('/quality') },
       { path: 'equipment', element: place('/equipment') },

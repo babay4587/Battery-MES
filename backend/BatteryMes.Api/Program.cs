@@ -8,6 +8,7 @@ using BatteryMes.Api.Factory;
 using BatteryMes.Api.MasterData;
 using BatteryMes.Api.Orders;
 using BatteryMes.Api.Process;
+using BatteryMes.Api.Wip;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
@@ -52,6 +53,7 @@ builder.Services.AddScoped<PdmOperationService>();
 builder.Services.AddScoped<PdmProcessMasterService>();
 builder.Services.AddScoped<PdmMaterialBomService>();
 builder.Services.AddScoped<PomOrderService>();
+builder.Services.AddScoped<PrdWipExecutionService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
