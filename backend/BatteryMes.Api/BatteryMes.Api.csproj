@@ -26,6 +26,7 @@
     <None Include="..\..\database\011_process_master.sql" Link="Sql\011_process_master.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\012_manual_order.sql" Link="Sql\012_manual_order.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\013_shopfloor_wip.sql" Link="Sql\013_shopfloor_wip.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\014_line_warehouse.sql" Link="Sql\014_line_warehouse.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -103,6 +103,23 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PRD_WIP_CELL", "OP_TYPE", "INT NULL");
         EnsureColumn(db, "PRD_WIP_CELL", "CREATE_BY", "VARCHAR(64) NULL");
         EnsureColumn(db, "PRD_WIP_CELL", "MODIFY_BY", "VARCHAR(64) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "PLANT", "VARCHAR(32) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "WAREHOUSE_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "MATERIAL_NAME", "VARCHAR(200) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "UOM", "VARCHAR(64) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "INSTOCK_QTY", "DECIMAL(18,4) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "CONSUME_QTY", "DECIMAL(18,4) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "RETURN_QTY", "DECIMAL(18,4) NOT NULL DEFAULT 0");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "MATERIAL_STATUS", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "CREATE_BY", "VARCHAR(64) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "SAP_WAREHOUSE_CODE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "MM_MATERIAL_STOCK_DETAIL", "RECEIPT_BATCH", "VARCHAR(128) NULL");
+        db.Ado.ExecuteCommand("""
+            UPDATE MM_MATERIAL_STOCK_DETAIL
+            SET INSTOCK_QTY = REMAIN_QTY
+            WHERE DELETE_FLAG = 0 AND INSTOCK_QTY = 0 AND REMAIN_QTY > 0
+            """);
         EnsureColumn(db, "SYSTEMCFGDETAIL", "CFGDETAILVALUE2", "VARCHAR(128) NULL");
         EnsureColumn(db, "RP_PARAM_COLLECT", "LINE", "VARCHAR(64) NULL");
         EnsureColumn(db, "RP_PARAM_COLLECT", "MATERIAL_CODE", "VARCHAR(128) NULL");

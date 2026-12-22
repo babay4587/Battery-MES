@@ -6,6 +6,7 @@ import { MasterDataPage } from '../pages/masterData/MasterDataPage'
 import { ProcessDataPage } from '../pages/processData/ProcessDataPage'
 import { WorkOrderPage } from '../pages/workOrders/WorkOrderPage'
 import { ExecutionPage } from '../pages/execution/ExecutionPage'
+import { MaterialPage } from '../pages/material/MaterialPage'
 import { ActionBenchPage } from '../pages/equipment/ActionBenchPage'
 import { actionBenches } from '../pages/equipment/actionBenches'
 import { HeartbeatBenchPage } from '../pages/equipment/HeartbeatBenchPage'
@@ -94,7 +95,7 @@ export const router = createBrowserRouter([
       { path: 'production-plan', element: place('/production-plan') },
       { path: 'work-orders', element: <WorkOrderPage /> },
       { path: 'execution', element: <ExecutionPage /> },
-      { path: 'material', element: place('/material') },
+      { path: 'material', element: <MaterialPage /> },
       { path: 'quality', element: place('/quality') },
       { path: 'equipment', element: place('/equipment') },
       { path: 'heartbeat-bench', element: <Navigate to="/bench/heartbeat" replace /> },

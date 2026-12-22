@@ -88,7 +88,7 @@ export const navGroups: NavGroup[] = [
       {
         label: '物料管理',
         path: '/material',
-        hint: '线边库和领退料以后放在这里。',
+        hint: '线边库领料、退料和库存查询。',
         icon: InboxOutlined,
       },
       {
