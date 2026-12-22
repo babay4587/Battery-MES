@@ -53,6 +53,7 @@ builder.Services.AddScoped<BasMaterialService>();
 builder.Services.AddScoped<PdmOperationService>();
 builder.Services.AddScoped<PdmProcessMasterService>();
 builder.Services.AddScoped<PdmMaterialBomService>();
+builder.Services.AddScoped<PdmRecipeService>();
 builder.Services.AddScoped<PomOrderService>();
 builder.Services.AddScoped<PomOrderReportService>();
 builder.Services.AddScoped<PrdWipExecutionService>();

@@ -28,6 +28,7 @@
     <None Include="..\..\database\013_shopfloor_wip.sql" Link="Sql\013_shopfloor_wip.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\014_line_warehouse.sql" Link="Sql\014_line_warehouse.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\015_order_report.sql" Link="Sql\015_order_report.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\016_recipe.sql" Link="Sql\016_recipe.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

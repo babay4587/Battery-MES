@@ -48,7 +48,7 @@ export const navGroups: NavGroup[] = [
       {
         label: '工艺数据',
         path: '/process-data',
-        hint: '维护工序、工艺路线和制造 BOM。',
+        hint: '维护工序、工艺路线、制造 BOM 和配方。',
         icon: ClusterOutlined,
       },
       {

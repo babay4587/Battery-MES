@@ -56,6 +56,12 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "PROCESS_OP_NID", "VARCHAR(64) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "OPERATION_NAME", "VARCHAR(200) NULL");
         EnsureProcessMasterColumns(db);
+        EnsureRecipeColumns(db);
+        db.Ado.ExecuteCommand("""
+            UPDATE PDM_RECIPE_STEP
+            SET RECIPE_STEP_NID = NID
+            WHERE RECIPE_STEP_NID IS NULL OR RECIPE_STEP_NID = ''
+            """);
         db.Ado.ExecuteCommand("""
             UPDATE PDM_PROCESS_OPERATION
             SET PROCESS_OP_NID = NID
@@ -324,6 +330,27 @@ public static class DatabaseBootstrap
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD6", "VARCHAR(200) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD7", "DECIMAL(18,6) NULL");
         EnsureColumn(db, "PDM_PROCESS_OPERATION", "FIELD8", "DECIMAL(18,6) NULL");
+    }
+
+    private static void EnsureRecipeColumns(ISqlSugarClient db)
+    {
+        EnsureColumn(db, "PDM_RECIPE_STEP", "RECIPE_STEP_NID", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "PARAM_DESC", "VARCHAR(200) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "PARAM_TYPE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "VALUE_TYPE", "INT NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "CONTROL_MIDVALUE", "VARCHAR(64) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "PARAM_LEVEL", "INT NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "UPPER_CONTROL_SYMBOL", "VARCHAR(16) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "LOWER_CONTROL_SYMBOL", "VARCHAR(16) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "UPPER_VALUE_SYMBOL", "VARCHAR(16) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "LOWER_VALUE_SYMBOL", "VARCHAR(16) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "DELETE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "ARCHIVE_FLAG", "INT NOT NULL DEFAULT 0");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "ARCHIVE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "CREATE_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "CREATE_TIME", "DATETIME NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "MODIFY_BY", "VARCHAR(50) NULL");
+        EnsureColumn(db, "PDM_RECIPE_STEP", "MODIFY_TIME", "DATETIME NULL");
     }
 
     private static void EnsureOrderMasterColumns(ISqlSugarClient db)

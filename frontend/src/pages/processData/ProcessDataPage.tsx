@@ -37,6 +37,7 @@ import {
   type SavePdmProcess,
   type SavePdmProcessOperation,
 } from './processApi'
+import { RecipePanel } from './RecipePanel'
 
 const yesNoOptions = [
   { value: 1, label: '是' },
@@ -58,13 +59,14 @@ export function ProcessDataPage() {
   return (
     <section>
       <h1 className="page-title">工艺数据</h1>
-      <p className="page-hint">维护工序、工艺路线和制造 BOM。先建工序和物料，再挂到工艺路线和 BOM 上。刷新后仍从数据库读取。</p>
+      <p className="page-hint">维护工序、工艺路线、制造 BOM 和配方。先建工序和物料，再挂到工艺路线和 BOM 上，最后按工艺工序维护配方。刷新后仍从数据库读取。</p>
       <div className="panel master-panel">
         <Tabs
           items={[
             { key: 'operation', label: '工序', children: <OperationPanel /> },
             { key: 'process', label: '工艺路线', children: <ProcessPanel /> },
             { key: 'bom', label: '制造 BOM', children: <BomPanel /> },
+            { key: 'recipe', label: '配方', children: <RecipePanel /> },
           ]}
         />
       </div>
