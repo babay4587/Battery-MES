@@ -1,10 +1,11 @@
-import { Button, Drawer, Form, Input, InputNumber, Select, Space, Table, message } from 'antd'
+import { Button, Drawer, Form, Input, InputNumber, Popconfirm, Select, Space, Table, message } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import { useEffect, useState } from 'react'
 import type { MaterialOption } from './processApi'
 import {
   copyRecipe,
   createRecipe,
+  deleteRecipe,
   createRecipeStep,
   queryRecipeMaterialOptions,
   queryRecipeProcessOperations,
@@ -58,6 +59,7 @@ export function RecipePanel() {
   const [detailLoading, setDetailLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [copying, setCopying] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState<string | null>(null)
   const [editor, setEditor] = useState<{ mode: 'create' | 'edit'; current: PdmRecipe | null } | null>(null)
   const [stepEditor, setStepEditor] = useState<{ mode: 'create' | 'edit'; current: PdmRecipeStep | null } | null>(null)
   const [form] = Form.useForm<SavePdmRecipe>()
@@ -230,7 +232,7 @@ export function RecipePanel() {
     {
       title: '操作',
       key: 'actions',
-      width: 140,
+      width: 200,
       render: (_, row) => (
         <Space>
           <Button size="small" type="link" onClick={() => setEditor({ mode: 'edit', current: row })}>
@@ -247,6 +249,22 @@ export function RecipePanel() {
           >
             复制
           </Button>
+          <Popconfirm
+            title="删除这条配方？"
+            okText="删除"
+            cancelText="取消"
+            onConfirm={() => void remove(row)}
+          >
+            <Button
+              size="small"
+              type="link"
+              danger
+              loading={deleting === row.recipeNid}
+              onClick={(event) => event.stopPropagation()}
+            >
+              删除
+            </Button>
+          </Popconfirm>
         </Space>
       ),
     },
@@ -268,6 +286,23 @@ export function RecipePanel() {
       message.error(error instanceof Error ? error.message : '复制失败')
     } finally {
       setCopying(null)
+    }
+  }
+
+  async function remove(row: PdmRecipe) {
+    setDeleting(row.recipeNid)
+    try {
+      await deleteRecipe(row.recipeNid)
+      message.success('已删除')
+      if (selected?.recipeNid === row.recipeNid) {
+        setSelected(null)
+        setSteps([])
+      }
+      await reload(pageIndex, pageSize)
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : '删除失败')
+    } finally {
+      setDeleting(null)
     }
   }
 
@@ -321,7 +356,7 @@ export function RecipePanel() {
         loading={loading}
         columns={columns}
         dataSource={rows}
-        scroll={{ x: 1280 }}
+        scroll={{ x: 1360 }}
         rowClassName={(row) => (selected?.recipeNid === row.recipeNid ? 'selected-row' : '')}
         onRow={(row) => ({
           onClick: () => {

@@ -166,6 +166,37 @@ public sealed class PdmRecipeService(ISqlSugarClient db)
         return Map(row);
     }
 
+    public void Delete(string recipeNid, string user)
+    {
+        var row = FindActive(recipeNid);
+        var now = DateTime.Now;
+        try
+        {
+            db.Ado.BeginTran();
+            row.DeleteFlag = 1;
+            row.DeleteTime = now;
+            row.ModifyBy = user;
+            row.ModifyTime = now;
+            db.Updateable(row).ExecuteCommand();
+            db.Updateable<PdmRecipeStepMaster>()
+                .SetColumns(item => new PdmRecipeStepMaster
+                {
+                    DeleteFlag = 1,
+                    DeleteTime = now,
+                    ModifyBy = user,
+                    ModifyTime = now,
+                })
+                .Where(item => item.RecipeNid == recipeNid && item.DeleteFlag == 0)
+                .ExecuteCommand();
+            db.Ado.CommitTran();
+        }
+        catch
+        {
+            db.Ado.RollbackTran();
+            throw;
+        }
+    }
+
     public IReadOnlyList<PdmRecipeStepDto> Steps(string recipeNid)
     {
         FindActive(recipeNid);

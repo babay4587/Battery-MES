@@ -66,6 +66,13 @@ public sealed class PdmRecipeController(PdmRecipeService recipes) : ControllerBa
         return recipes.Copy(recipeNid, CurrentUser());
     }
 
+    [HttpDelete("{recipeNid}")]
+    public IActionResult Delete(string recipeNid)
+    {
+        recipes.Delete(recipeNid, CurrentUser());
+        return NoContent();
+    }
+
     [HttpGet("{recipeNid}/steps")]
     public ActionResult<IReadOnlyList<PdmRecipeStepDto>> Steps(string recipeNid)
     {

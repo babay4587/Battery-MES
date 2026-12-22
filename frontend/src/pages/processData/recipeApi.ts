@@ -133,6 +133,10 @@ export function copyRecipe(recipeNid: string) {
   return api<PdmRecipe>(`/api/recipes/${recipeNid}/copy`, { method: 'POST' })
 }
 
+export function deleteRecipe(recipeNid: string) {
+  return api<void>(`/api/recipes/${recipeNid}`, { method: 'DELETE' })
+}
+
 export function queryRecipeSteps(recipeNid: string) {
   return api<PdmRecipeStep[]>(`/api/recipes/${recipeNid}/steps`)
 }
