@@ -54,6 +54,7 @@ builder.Services.AddScoped<PdmOperationService>();
 builder.Services.AddScoped<PdmProcessMasterService>();
 builder.Services.AddScoped<PdmMaterialBomService>();
 builder.Services.AddScoped<PomOrderService>();
+builder.Services.AddScoped<PomOrderReportService>();
 builder.Services.AddScoped<PrdWipExecutionService>();
 builder.Services.AddScoped<WarehouseService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

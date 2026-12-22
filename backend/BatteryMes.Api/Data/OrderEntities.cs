@@ -531,3 +531,188 @@ public class PomOrderOperationLink
     [SugarColumn(ColumnName = "MODIFY_TIME")]
     public DateTime? ModifyTime { get; set; }
 }
+
+[SugarTable("POM_ORDER_CONFIRM_HEAD")]
+public class PomOrderConfirmHead
+{
+    [SugarColumn(ColumnName = "NID", IsPrimaryKey = true)]
+    public string Nid { get; set; } = "";
+
+    [SugarColumn(ColumnName = "REPORT_NO")]
+    public string? ReportNo { get; set; }
+
+    [SugarColumn(ColumnName = "PLANT")]
+    public string? Plant { get; set; }
+
+    [SugarColumn(ColumnName = "ORDER_NO")]
+    public string? OrderNo { get; set; }
+
+    [SugarColumn(ColumnName = "DO_STATUS")]
+    public int DoStatus { get; set; }
+
+    [SugarColumn(ColumnName = "DO_TIME")]
+    public DateTime? DoTime { get; set; }
+
+    [SugarColumn(ColumnName = "DELETE_FLAG")]
+    public int DeleteFlag { get; set; }
+
+    [SugarColumn(ColumnName = "DELETE_TIME")]
+    public DateTime? DeleteTime { get; set; }
+
+    [SugarColumn(ColumnName = "ARCHIVE_FLAG")]
+    public int ArchiveFlag { get; set; }
+
+    [SugarColumn(ColumnName = "ARCHIVE_TIME")]
+    public DateTime? ArchiveTime { get; set; }
+
+    [SugarColumn(ColumnName = "CREATE_BY")]
+    public string? CreateBy { get; set; }
+
+    [SugarColumn(ColumnName = "CREATE_TIME")]
+    public DateTime CreateTime { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_BY")]
+    public string? ModifyBy { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_TIME")]
+    public DateTime? ModifyTime { get; set; }
+
+    [SugarColumn(ColumnName = "RETRY_NUM")]
+    public long RetryNum { get; set; }
+
+    [SugarColumn(ColumnName = "ERP_ORDER")]
+    public string? ErpOrder { get; set; }
+}
+
+[SugarTable("POM_ORDER_CONFIRM_DETAIL")]
+public class PomOrderConfirmDetail
+{
+    [SugarColumn(ColumnName = "NID", IsPrimaryKey = true)]
+    public string Nid { get; set; } = "";
+
+    [SugarColumn(ColumnName = "HEAD_NID")]
+    public string? HeadNid { get; set; }
+
+    [SugarColumn(ColumnName = "PLANT")]
+    public string? Plant { get; set; }
+
+    [SugarColumn(ColumnName = "ORDER_NO")]
+    public string? OrderNo { get; set; }
+
+    [SugarColumn(ColumnName = "OPERATION_LINE_NO")]
+    public string? OperationLineNo { get; set; }
+
+    [SugarColumn(ColumnName = "OPERATION_CODE")]
+    public string? OperationCode { get; set; }
+
+    [SugarColumn(ColumnName = "QUANTITY_GOOD")]
+    public double QuantityGood { get; set; }
+
+    [SugarColumn(ColumnName = "QUANTITY_SCRAP")]
+    public double QuantityScrap { get; set; }
+
+    [SugarColumn(ColumnName = "BASIC_UOM")]
+    public string? BasicUom { get; set; }
+
+    [SugarColumn(ColumnName = "SYSTEM_DATE")]
+    public DateTime? SystemDate { get; set; }
+
+    [SugarColumn(ColumnName = "POST_DATE")]
+    public DateTime? PostDate { get; set; }
+
+    [SugarColumn(ColumnName = "TEXT")]
+    public string? Text { get; set; }
+
+    [SugarColumn(ColumnName = "SCHEDULING_TIME")]
+    public double SchedulingTime { get; set; }
+
+    [SugarColumn(ColumnName = "SCHEDULING_TIME_UOM")]
+    public string? SchedulingTimeUom { get; set; }
+
+    [SugarColumn(ColumnName = "TEAM_AMOUNT_ID")]
+    public string? TeamAmountId { get; set; }
+
+    [SugarColumn(ColumnName = "DIRECT_LABOUR")]
+    public double DirectLabour { get; set; }
+
+    [SugarColumn(ColumnName = "DIRECT_LABOUR_UOM")]
+    public string? DirectLabourUom { get; set; }
+
+    [SugarColumn(ColumnName = "INDIRECT_LABOUR")]
+    public double IndirectLabour { get; set; }
+
+    [SugarColumn(ColumnName = "INDIRECT_LABOUR_UOM")]
+    public string? IndirectLabourUom { get; set; }
+
+    [SugarColumn(ColumnName = "DEPRECIATION")]
+    public double Depreciation { get; set; }
+
+    [SugarColumn(ColumnName = "DEPRECIATION_UOM")]
+    public string? DepreciationUom { get; set; }
+
+    [SugarColumn(ColumnName = "FUEL_POWER")]
+    public double FuelPower { get; set; }
+
+    [SugarColumn(ColumnName = "FUEL_POWER_UOM")]
+    public string? FuelPowerUom { get; set; }
+
+    [SugarColumn(ColumnName = "OTHER_EXPENSES")]
+    public double OtherExpenses { get; set; }
+
+    [SugarColumn(ColumnName = "OTHER_EXPENSES_UOM")]
+    public string? OtherExpensesUom { get; set; }
+
+    [SugarColumn(ColumnName = "RETURN_CODE")]
+    public string? ReturnCode { get; set; }
+
+    [SugarColumn(ColumnName = "RETURN_MSG")]
+    public string? ReturnMsg { get; set; }
+
+    [SugarColumn(ColumnName = "CONFIRM_NUMBER")]
+    public string? ConfirmNumber { get; set; }
+
+    [SugarColumn(ColumnName = "CONFIRM_COUNTER")]
+    public string? ConfirmCounter { get; set; }
+
+    [SugarColumn(ColumnName = "TRANS_TIME")]
+    public DateTime? TransTime { get; set; }
+
+    [SugarColumn(ColumnName = "RETRY_NUM")]
+    public int RetryNum { get; set; }
+
+    [SugarColumn(ColumnName = "DO_STATUS")]
+    public int DoStatus { get; set; }
+
+    [SugarColumn(ColumnName = "DO_TIME")]
+    public DateTime? DoTime { get; set; }
+
+    [SugarColumn(ColumnName = "ERROR_CODE")]
+    public string? ErrorCode { get; set; }
+
+    [SugarColumn(ColumnName = "ERROR_MESSAGE")]
+    public string? ErrorMessage { get; set; }
+
+    [SugarColumn(ColumnName = "DELETE_FLAG")]
+    public int DeleteFlag { get; set; }
+
+    [SugarColumn(ColumnName = "DELETE_TIME")]
+    public DateTime? DeleteTime { get; set; }
+
+    [SugarColumn(ColumnName = "ARCHIVE_FLAG")]
+    public int ArchiveFlag { get; set; }
+
+    [SugarColumn(ColumnName = "ARCHIVE_TIME")]
+    public DateTime? ArchiveTime { get; set; }
+
+    [SugarColumn(ColumnName = "CREATE_BY")]
+    public string? CreateBy { get; set; }
+
+    [SugarColumn(ColumnName = "CREATE_TIME")]
+    public DateTime CreateTime { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_BY")]
+    public string? ModifyBy { get; set; }
+
+    [SugarColumn(ColumnName = "MODIFY_TIME")]
+    public DateTime? ModifyTime { get; set; }
+}

@@ -47,8 +47,39 @@ export type PomOrderOperation = {
   operationCode: string | null
   operationName: string | null
   operationQuantity: number | null
+  confirmedQtyGood: number | null
+  confirmedQtyScrap: number | null
   workCenterCode: string | null
   workCenterName: string | null
+}
+
+export type OrderReport = {
+  nid: string
+  headNid: string
+  reportNo: string | null
+  orderNo: string | null
+  materialCode: string | null
+  materialName: string | null
+  operationLineNo: string | null
+  operationCode: string | null
+  operationName: string | null
+  quantityGood: number
+  quantityScrap: number
+  basicUom: string | null
+  text: string | null
+  doStatus: number
+  returnCode: string | null
+  returnMsg: string | null
+  confirmNumber: string | null
+  createTime: string | null
+  createBy: string | null
+}
+
+export type OrderReportBody = {
+  operationCode: string
+  quantityGood: number
+  quantityScrap: number
+  text?: string
 }
 
 export type PomOrderBom = {
@@ -129,4 +160,20 @@ export function queryProcessOptions(materialCode?: string) {
 
 export function queryBomOptions(materialCode?: string) {
   return api<BomOption[]>(`/api/orders/bom-options${queryString({ materialCode })}`)
+}
+
+export function reportOrder(orderNo: string, body: OrderReportBody) {
+  return api<OrderReport>(`/api/orders/${encodeURIComponent(orderNo)}/report`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+}
+
+export function queryOrderReports(params: {
+  orderNo?: string
+  operationCode?: string
+  pageIndex: number
+  pageSize: number
+}) {
+  return api<PageResult<OrderReport>>(`/api/orders/reports${queryString(params)}`)
 }

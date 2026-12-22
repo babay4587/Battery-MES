@@ -183,7 +183,7 @@ public sealed class PomOrderService(ISqlSugarClient db)
             .Where(item => item.OrderNo == orderNo && item.DeleteFlag == 0)
             .OrderBy(item => item.OperationLineNo)
             .ToList()
-            .Select(item => new PomOrderOperationDto(item.Nid, item.OperationLineNo, item.OperationCode, item.OperationName, item.OperationQuantity, item.WorkCenterCode, item.WorkCenterName))
+            .Select(item => new PomOrderOperationDto(item.Nid, item.OperationLineNo, item.OperationCode, item.OperationName, item.OperationQuantity, item.ConfirmedQtyGood, item.ConfirmedQtyScrap, item.WorkCenterCode, item.WorkCenterName))
             .ToList();
     }
 

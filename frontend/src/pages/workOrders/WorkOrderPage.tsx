@@ -11,9 +11,12 @@ import {
   queryOrderBoms,
   queryOrderOperations,
   queryOrders,
+  queryOrderReports,
   queryProcessOptions,
+  reportOrder,
   updateOrder,
   type BomOption,
+  type OrderReport,
   type PomOrder,
   type PomOrderBom,
   type PomOrderOperation,
@@ -53,6 +56,18 @@ export function WorkOrderPage() {
   const [editor, setEditor] = useState<{ mode: 'create' | 'edit'; current: PomOrder | null } | null>(null)
   const [form] = Form.useForm<SavePomOrder>()
   const selectedMaterial = Form.useWatch('materialCode', form)
+  const [reportOperation, setReportOperation] = useState<string>()
+  const [quantityGood, setQuantityGood] = useState<number | null>(1)
+  const [quantityScrap, setQuantityScrap] = useState<number | null>(0)
+  const [reportText, setReportText] = useState('')
+  const [queryReportOrderNo, setQueryReportOrderNo] = useState('')
+  const [queryReportOperation, setQueryReportOperation] = useState('')
+  const [reportPageIndex, setReportPageIndex] = useState(1)
+  const [reportPageSize, setReportPageSize] = useState(20)
+  const [reportTotal, setReportTotal] = useState(0)
+  const [reports, setReports] = useState<OrderReport[]>([])
+  const [reportLoading, setReportLoading] = useState(false)
+  const [reporting, setReporting] = useState(false)
 
   async function reload(
     nextPage = pageIndex,
@@ -102,6 +117,7 @@ export function WorkOrderPage() {
       const [operationRows, bomRows] = await Promise.all([queryOrderOperations(currentOrderNo), queryOrderBoms(currentOrderNo)])
       setOperations(operationRows)
       setBoms(bomRows)
+      setReportOperation(operationRows.find((item) => item.operationCode)?.operationCode ?? undefined)
     } catch (error) {
       message.error(error instanceof Error ? error.message : '工单明细加载失败')
     } finally {
@@ -109,8 +125,34 @@ export function WorkOrderPage() {
     }
   }
 
+  async function reloadReports(
+    nextPage = reportPageIndex,
+    nextSize = reportPageSize,
+    nextOrderNo = queryReportOrderNo,
+    nextOperation = queryReportOperation,
+  ) {
+    setReportLoading(true)
+    try {
+      const result = await queryOrderReports({
+        orderNo: nextOrderNo,
+        operationCode: nextOperation,
+        pageIndex: nextPage,
+        pageSize: nextSize,
+      })
+      setReports(result.items)
+      setReportTotal(result.total)
+      setReportPageIndex(result.pageIndex)
+      setReportPageSize(result.pageSize)
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : '报工记录加载失败')
+    } finally {
+      setReportLoading(false)
+    }
+  }
+
   useEffect(() => {
     void reload(1, 20, '', '', '', undefined)
+    void reloadReports(1, 20, '', '')
   }, [])
 
   useEffect(() => {
@@ -224,7 +266,7 @@ export function WorkOrderPage() {
   return (
     <section>
       <h1 className="page-title">工单管理</h1>
-      <p className="page-hint">手工建生产订单。先选产品和工艺路线，保存后是新建，发布后可以开工。开工后状态变成在制。刷新后仍从数据库读取。</p>
+      <p className="page-hint">手工建生产订单。先选产品和工艺路线，保存后是新建，发布后可以开工。开工后状态变成在制，可以对工序报工。报工在本系统落库，不走 SAP。刷新后仍从数据库读取。</p>
       <div className="panel master-panel">
         <div className="query-bar">
           <Input size="small" allowClear placeholder="工单号" value={orderNo} onChange={(event) => setOrderNo(event.target.value)} onPressEnter={() => void reload(1, pageSize)} />
@@ -297,6 +339,8 @@ export function WorkOrderPage() {
                   { title: '工序编码', dataIndex: 'operationCode', width: 120 },
                   { title: '工序名称', dataIndex: 'operationName', width: 140 },
                   { title: '数量', dataIndex: 'operationQuantity', width: 80 },
+                  { title: '已报良品', dataIndex: 'confirmedQtyGood', width: 90, render: (value: number | null) => value ?? 0 },
+                  { title: '已报废品', dataIndex: 'confirmedQtyScrap', width: 90, render: (value: number | null) => value ?? 0 },
                   { title: '工作中心', dataIndex: 'workCenterName', render: (value: string | null) => value || '—' },
                 ]}
               />
@@ -319,6 +363,118 @@ export function WorkOrderPage() {
           ) : (
             <p className="page-hint">先点选一张工单，查看工序和 BOM。</p>
           )}
+        </div>
+        <div className="detail-block">
+          <div className="panel-toolbar">
+            <strong>报工</strong>
+          </div>
+          {selected?.mesOrderStatus === 3 ? (
+            <div className="query-bar">
+              <Select
+                size="small"
+                showSearch
+                placeholder="报工工序"
+                style={{ width: 240 }}
+                value={reportOperation}
+                options={operations
+                  .filter((item) => item.operationCode)
+                  .map((item) => ({
+                    value: item.operationCode as string,
+                    label: `${item.operationLineNo ?? ''} ${item.operationCode} ${item.operationName ?? ''}`.trim(),
+                  }))}
+                onChange={(value) => setReportOperation(value)}
+              />
+              <InputNumber
+                size="small"
+                min={0}
+                placeholder="良品数量"
+                value={quantityGood}
+                onChange={(value) => setQuantityGood(value)}
+              />
+              <InputNumber
+                size="small"
+                min={0}
+                placeholder="报废数量"
+                value={quantityScrap}
+                onChange={(value) => setQuantityScrap(value)}
+              />
+              <Input
+                size="small"
+                allowClear
+                placeholder="报工备注"
+                value={reportText}
+                onChange={(event) => setReportText(event.target.value)}
+              />
+              <Button size="small" type="primary" loading={reporting} onClick={() => void runReport()}>
+                报工
+              </Button>
+            </div>
+          ) : (
+            <p className="page-hint">先点选一张在制工单，再选工序报工。</p>
+          )}
+        </div>
+        <div className="detail-block">
+          <div className="query-bar">
+            <Input
+              size="small"
+              allowClear
+              placeholder="查询报工工单"
+              value={queryReportOrderNo}
+              onChange={(event) => setQueryReportOrderNo(event.target.value)}
+              onPressEnter={() => void reloadReports(1, reportPageSize)}
+            />
+            <Input
+              size="small"
+              allowClear
+              placeholder="查询报工工序"
+              value={queryReportOperation}
+              onChange={(event) => setQueryReportOperation(event.target.value)}
+              onPressEnter={() => void reloadReports(1, reportPageSize)}
+            />
+            <Button size="small" type="primary" onClick={() => void reloadReports(1, reportPageSize)}>
+              查询报工
+            </Button>
+            <Button
+              size="small"
+              onClick={() => {
+                setQueryReportOrderNo('')
+                setQueryReportOperation('')
+                void reloadReports(1, reportPageSize, '', '')
+              }}
+            >
+              重置报工
+            </Button>
+          </div>
+          <Table
+            size="small"
+            rowKey="nid"
+            loading={reportLoading}
+            dataSource={reports}
+            columns={[
+              { title: '报工单号', dataIndex: 'reportNo', width: 180, render: (value: string | null) => value || '—' },
+              { title: '工单号', dataIndex: 'orderNo', width: 160, render: (value: string | null) => value || '—' },
+              { title: '工序编码', dataIndex: 'operationCode', width: 120, render: (value: string | null) => value || '—' },
+              { title: '工序名称', dataIndex: 'operationName', width: 140, render: (value: string | null) => value || '—' },
+              { title: '良品数量', dataIndex: 'quantityGood', width: 90 },
+              { title: '报废数量', dataIndex: 'quantityScrap', width: 90 },
+              { title: '单位', dataIndex: 'basicUom', width: 70, render: (value: string | null) => value || '—' },
+              { title: '说明', dataIndex: 'returnMsg', render: (value: string | null) => value || '—' },
+              {
+                title: '报工时间',
+                dataIndex: 'createTime',
+                width: 160,
+                render: (value: string | null) => (value ? value.replace('T', ' ').slice(0, 19) : '—'),
+              },
+            ]}
+            pagination={{
+              current: reportPageIndex,
+              pageSize: reportPageSize,
+              total: reportTotal,
+              showSizeChanger: true,
+              showTotal: (count) => `共 ${count} 条`,
+              onChange: (page, size) => void reloadReports(page, size),
+            }}
+          />
         </div>
       </div>
       <Drawer
@@ -460,6 +616,34 @@ export function WorkOrderPage() {
       await reload()
     } catch (error) {
       message.error(error instanceof Error ? error.message : '开工失败')
+    }
+  }
+
+  async function runReport() {
+    if (!selected) {
+      message.error('请先点选一张在制工单')
+      return
+    }
+    if (!reportOperation) {
+      message.error('请选择报工工序')
+      return
+    }
+    setReporting(true)
+    try {
+      const saved = await reportOrder(selected.orderNo, {
+        operationCode: reportOperation,
+        quantityGood: quantityGood ?? 0,
+        quantityScrap: quantityScrap ?? 0,
+        text: reportText || undefined,
+      })
+      message.success(saved.returnMsg || '已报工')
+      setQueryReportOrderNo(selected.orderNo)
+      await loadDetail(selected.orderNo)
+      await reloadReports(1, reportPageSize, selected.orderNo, queryReportOperation)
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : '报工失败')
+    } finally {
+      setReporting(false)
     }
   }
 

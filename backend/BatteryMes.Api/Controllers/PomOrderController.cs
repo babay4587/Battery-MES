@@ -10,7 +10,7 @@ namespace BatteryMes.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/orders")]
-public sealed class PomOrderController(PomOrderService orders) : ControllerBase
+public sealed class PomOrderController(PomOrderService orders, PomOrderReportService reports) : ControllerBase
 {
     [HttpGet]
     public ActionResult<PageResult<PomOrderDto>> Query(
@@ -22,6 +22,16 @@ public sealed class PomOrderController(PomOrderService orders) : ControllerBase
         [FromQuery] int pageSize = 20)
     {
         return orders.Query(orderNo, materialCode, materialName, mesOrderStatus, pageIndex, pageSize);
+    }
+
+    [HttpGet("reports")]
+    public ActionResult<PageResult<OrderReportDto>> Reports(
+        [FromQuery] string? orderNo,
+        [FromQuery] string? operationCode,
+        [FromQuery] int pageIndex = 1,
+        [FromQuery] int pageSize = 20)
+    {
+        return reports.Query(orderNo, operationCode, pageIndex, pageSize);
     }
 
     [HttpGet("process-options")]
@@ -71,6 +81,18 @@ public sealed class PomOrderController(PomOrderService orders) : ControllerBase
     public ActionResult<PomOrderDto> Start(string orderNo)
     {
         return orders.Start(orderNo, CurrentUser());
+    }
+
+    [HttpPost("{orderNo}/report")]
+    public ActionResult<OrderReportDto> Report(string orderNo, [FromBody] OrderReportRequest request)
+    {
+        return reports.Report(orderNo, request, CurrentUser());
+    }
+
+    [HttpGet("{orderNo}/confirm-details")]
+    public ActionResult<IReadOnlyList<OrderReportDto>> ConfirmDetails(string orderNo, [FromQuery] string? operationCode)
+    {
+        return Ok(reports.ConfirmDetails(orderNo, operationCode));
     }
 
     [HttpGet("{orderNo}/operations")]

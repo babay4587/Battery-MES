@@ -44,6 +44,8 @@ public sealed record PomOrderOperationDto(
     string? OperationCode,
     string? OperationName,
     double? OperationQuantity,
+    double? ConfirmedQtyGood,
+    double? ConfirmedQtyScrap,
     string? WorkCenterCode,
     string? WorkCenterName);
 
